@@ -1116,3 +1116,29 @@ GRAMMAR.push(
 <tr><td>остави (на мира)</td><td>Lass mich in Ruhe! · Lass das!</td></tr></table>
 <p class="tip">Минало: ließ · hat gelassen. Пазаруване на дрехи: <i>anprobieren</i> (пробвам) · <i>umtauschen</i> (заменям) · <i>zurückgeben</i> (връщам).</p>` },
 );
+
+// ───────── урок 19 ─────────
+GRAMMAR.push(
+  { id: "konnektoren", title: "und, aber, oder, denn, sondern — свързване на изречения", icon: "🔗", html: `
+<p>Тези 5 думи свързват две изречения и <b>не пипат словореда</b> — след тях продължаваш нормално (подлог → глагол). Запомни ги като <b>ADUSO</b>: <b>a</b>ber, <b>d</b>enn, <b>u</b>nd, <b>s</b>ondern, <b>o</b>der.</p>
+<table class="g"><tr><th>дума</th><th>значение</th><th>кога</th><th>пример</th></tr>
+<tr><td>und</td><td>и</td><td>добавям</td><td>Wir gehen ins Museum, <b>und</b> danach essen wir etwas.</td></tr>
+<tr><td>aber</td><td>но</td><td>противопоставям</td><td>Das Hotel ist teuer, <b>aber</b> es ist schön.</td></tr>
+<tr><td>oder</td><td>или</td><td>избор</td><td>Wir fahren ans Meer, <b>oder</b> wir bleiben zu Hause.</td></tr>
+<tr><td>denn</td><td>защото</td><td>причина</td><td>Ich bleibe zu Hause, <b>denn</b> ich habe kein Geld.</td></tr>
+<tr><td>sondern</td><td>а (вместо това)</td><td><b>само след nicht/kein</b></td><td>Ich fahre <b>nicht</b> nach Italien, <b>sondern</b> ich fliege nach Japan.</td></tr></table>
+<p class="tip">⚠️ <b>aber</b> или <b>sondern</b>? И двете се превеждат „а/но“. <b>sondern</b> = поправяш първото („не X, а Y“). <b>aber</b> = и двете са верни („скъпо е, но е хубаво“).<br>⚠️ <b>denn</b> ≠ <b>weil</b>: <i>…, denn ich <b>habe</b> kein Geld</i> · <i>…, weil ich kein Geld <b>habe</b></i>.</p>` },
+  { id: "komparativ", title: "Сравнение: teurer als, am teuersten, so … wie", icon: "📊", html: `
+<table class="g"><tr><th></th><th>основна</th><th>сравнителна (+er)</th><th>превъзходна (am …sten)</th></tr>
+<tr><td>правилни</td><td>billig</td><td>billig<b>er</b></td><td>am billig<b>sten</b></td></tr>
+<tr><td>с умлаут</td><td>alt · warm · groß · jung</td><td>ä̲lter · wä̲rmer · grö̲ßer · jü̲nger</td><td>am ältesten · am wärmsten · am größten · am jüngsten</td></tr>
+<tr><td>губи e</td><td>teuer · dunkel</td><td>teu<b>rer</b> · dunk<b>ler</b></td><td>am teuersten · am dunkelsten</td></tr>
+<tr><td>неправилни</td><td>gut · viel · gern</td><td>besser · mehr · lieber</td><td>am besten · am meisten · am liebsten</td></tr></table>
+<table class="g"><tr><th>искам да кажа</th><th>немски</th></tr>
+<tr><td>различни (по-…)</td><td>Frankreich ist <b>teurer als</b> die Türkei.</td></tr>
+<tr><td>еднакви (толкова … колкото)</td><td>Der Bus ist <b>so langsam wie</b> das Auto. (основна форма!)</td></tr>
+<tr><td>най-…</td><td>Die Türkei ist <b>am billigsten</b>. / das billig<b>ste</b> Land</td></tr></table>
+<p class="tip">⚠️ <b>als</b> след сравнителна (teurer <b>als</b>), <b>wie</b> след „so“ (so teuer <b>wie</b>). Капан от български: „по-скъп <b>от</b>“ → не „von“, а <b>als</b>!</p>
+<h4>Partizip I: инфинитив + d</h4>
+<p>überraschen → überraschen<b>d</b> (изненадващ) · lesen → lesen<b>d</b> (четящ) · kommen → kommen<b>d</b> (идващ). Пред съществително получава окончание като прилагателно: <i>überraschend<b>e</b> Resultate, ein lachend<b>es</b> Kind, am kommend<b>en</b> Montag</i>.</p>` },
+);

@@ -47,11 +47,11 @@ function unitState(U) {
 }
 
 // ── стартиране на стъпка
-const pathBack = () => go("home");
+const pathBack = () => (typeof curLesson !== "undefined" && curLesson != null ? openLesson(curLesson) : go("home"));
 function useLesson(id) { S.lessons = new Set([id]); store.set("lessons", [...S.lessons]); renderSub(); }
 function runStep(id, k) {
   const U = unitOf(id);
-  if (k === "learn") { useLesson(id); startEx("learn", { tab: "home", back: pathBack, title: `${lessonName(U)} · нови думи` }); return; }
+  if (k === "learn") { useLesson(id); startEx("learn", { tab: typeof curLesson !== "undefined" && curLesson != null ? "lessons" : "home", back: pathBack, title: `${lessonName(U)} · нови думи` }); return; }
   if (k === "grammar") {
     if (id === 0) { bTopic = ["alphabet", "sounds", "rules", "numbers"].find((x) => !S.visited[x]) || "alphabet"; go("basics"); return; }
     const gr = gRead(); gTopic = U.g.find((x) => !gr[x]) || U.g[0] || gTopic; store.set("gTopic", gTopic); go("grammar"); return;

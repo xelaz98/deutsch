@@ -1956,3 +1956,52 @@ Object.assign(LEX, {
 });
 Object.assign(LEX, { schaue: "гледам, разглеждам (schauen)", paar: "чифт (ein Paar); ein paar = няколко", verkehrsmitteln: "превозни средства (Dativ мн.ч.)", dat: "Dativ (съкр.)", akk: "Akkusativ (съкр.)" });
 Object.assign(LEX, { gab: "имаше (es gab — минало на es gibt)", heftigen: "силна (einen heftigen Sturm)", steht: "стои; Sie steht Ihnen = отива Ви", zufrieden: "доволен", straßenbahn: "трамвай", taxi: "такси", nürnberg: "Нюрнберг", fuß: "крак (zu Fuß = пеша)", fliege: "летя", geflogen: "летял" });
+
+// ───────── урок 19 ─────────
+addEx({
+  "Grenze": [["An der Grenze gibt es eine Passkontrolle.", "На границата има паспортна проверка."], ["An vielen Grenzen in Europa gibt es keine Passkontrolle mehr.", "На много граници в Европа вече няма паспортна проверка."], ["Wir fahren über die Grenze nach Österreich.", "Минаваме границата към Австрия."]],
+  "einsteigen": [["Bitte einsteigen!", "Моля, качвайте се!"], ["Ich steige in den Bus ein.", "Качвам се в автобуса."], ["An der Haltestelle kann man in den Bus einsteigen.", "На спирката може да се качиш в автобуса."]],
+  "ausgeben": [["Im Urlaub gebe ich viel Geld aus.", "В отпуска харча много пари."], ["Wie viel Geld hast du ausgegeben?", "Колко пари похарчи?"], ["Er will kein Geld ausgeben.", "Той не иска да харчи пари."]],
+  "Studie": [["Eine Studie bestätigt das.", "Едно проучване потвърждава това."], ["Die Studie ist interessant.", "Проучването е интересно."], ["Laut einer Studie reisen die Deutschen gern.", "Според едно проучване германците обичат да пътуват."]],
+  "bestätigen": [["Die Studie bestätigt: Die Deutschen sparen.", "Проучването потвърждава: германците пестят."], ["Können Sie den Termin bestätigen?", "Можете ли да потвърдите срещата?"], ["Ich habe die Buchung bestätigt.", "Потвърдих резервацията."]],
+  "gleichzeitig": [["Ich kann nicht zwei Dinge gleichzeitig machen.", "Не мога да правя две неща едновременно."], ["Gleichzeitig achten die Menschen weniger auf Qualität.", "Едновременно хората обръщат по-малко внимание на качеството."], ["Wir sind gleichzeitig angekommen.", "Пристигнахме едновременно."]],
+  "achten": [["Ich achte auf die Qualität.", "Обръщам внимание на качеството."], ["Achte auf den Verkehr!", "Внимавай за движението!"], ["Worauf achtest du im Urlaub?", "На какво обръщаш внимание в отпуска?"]],
+  "Qualität": [["Die Qualität ist sehr gut.", "Качеството е много добро."], ["Ich achte auf Qualität.", "Обръщам внимание на качеството."], ["Gute Qualität ist teuer.", "Доброто качество е скъпо."]],
+  "Sauberkeit": [["Sauberkeit ist mir wichtig.", "Чистотата е важна за мен."], ["Die Sauberkeit im Hotel war gut.", "Чистотата в хотела беше добра."], ["Sauberkeit spielt keine große Rolle mehr.", "Чистотата вече не играе голяма роля."]],
+  "Ruhe": [["Im Urlaub brauche ich Ruhe.", "В отпуска ми трябва спокойствие."], ["Lass mich in Ruhe!", "Остави ме на мира!"], ["Hier ist es ruhig, ich liebe die Ruhe.", "Тук е тихо, обичам тишината."]],
+  "Urlaubsort": [["Der Urlaubsort ist am Meer.", "Курортът е на морето."], ["Wie ist das Wetter am Urlaubsort?", "Какво е времето на мястото за почивка?"], ["Wir suchen einen ruhigen Urlaubsort.", "Търсим тихо място за почивка."]],
+  "Unterschied": [["Es gibt einen kleinen Unterschied.", "Има малка разлика."], ["Was ist der Unterschied zwischen „denn“ und „weil“?", "Каква е разликата между „denn“ и „weil“?"], ["Die Unterschiede sind sehr deutlich.", "Разликите са много ясни."]],
+  "Ostdeutschen": [["Viele Ostdeutschen bevorzugen eine preiswerte Unterkunft.", "Много източногерманци предпочитат евтина квартира."], ["Die Ostdeutschen reisen gern an die Ostsee.", "Източногерманците обичат да ходят на Балтийско море."]],
+  "Westdeutschen": [["Bei den Westdeutschen sind es nur 37 Prozent.", "При западногерманците са само 37 процента."], ["Die Westdeutschen fahren oft nach Italien.", "Западногерманците често пътуват до Италия."]],
+  "Unterkunft": [["Wir suchen eine billige Unterkunft.", "Търсим евтина квартира."], ["Die Unterkunft war sauber.", "Квартирата беше чиста."], ["Viele bevorzugen eine preiswerte Unterkunft.", "Много хора предпочитат евтина квартира."]],
+  "behalten": [["Männer wollen das Geld lieber behalten.", "Мъжете предпочитат да запазят парите."], ["Kann ich das Buch behalten?", "Мога ли да задържа книгата?"], ["Behalten Sie das Wechselgeld!", "Задръжте рестото!"]],
+  "testen": [["Der ADAC hat acht Länder getestet.", "ADAC тества осем страни."], ["Wir testen das neue Auto.", "Тестваме новата кола."], ["Teste dein Deutsch!", "Тествай немския си!"]],
+  "Resultat": [["Hier sind die Resultate.", "Ето резултатите."], ["Das Resultat ist überraschend.", "Резултатът е изненадващ."], ["Ich bin mit dem Resultat zufrieden.", "Доволен съм от резултата."]],
+  "Ergebnis": [["Das Ergebnis ist gut.", "Резултатът е добър."], ["Wann bekommen wir das Ergebnis?", "Кога ще получим резултата?"], ["Die Ergebnisse sind deutlich.", "Резултатите са ясни."]],
+  "Urlauber": [["Der Urlauber muss mehr bezahlen.", "Туристът трябва да плати повече."], ["Am Strand sind viele Urlauber.", "На плажа има много туристи."], ["Die Urlauber kommen aus Deutschland.", "Туристите са от Германия."]],
+  "deutlich": [["Die Unterschiede sind deutlich.", "Разликите са ясни."], ["Sprich bitte deutlich!", "Говори ясно, моля!"], ["Frankreich ist deutlich teurer.", "Франция е явно по-скъпа."]],
+  "abschneiden": [["Deutschland schneidet bei dem Test gut ab.", "Германия се представя добре на теста."], ["Wie hast du beim Test abgeschnitten?", "Как се представи на теста?"], ["Schneid bitte das Brot ab!", "Отрежи хляба, моля!"]],
+  "Sieger": [["Testsieger ist die Türkei.", "Победител в теста е Турция."], ["Wer ist der Sieger?", "Кой е победителят?"], ["Der Sieger bekommt einen Preis.", "Победителят получава награда."]],
+  "überraschend": [["Das Ergebnis ist überraschend.", "Резултатът е изненадващ."], ["Deutschland schneidet überraschend gut ab.", "Германия се представя изненадващо добре."], ["Das sind überraschende Resultate.", "Това са изненадващи резултати."]],
+  "kaufend": [["„kaufend“ ist das Partizip I von „kaufen“.", "„kaufend“ е сегашното причастие на „kaufen“."], ["Die kaufenden Kunden sind zufrieden.", "Купуващите клиенти са доволни."]],
+  "lesend": [["Er sitzt lesend im Garten.", "Той седи в градината и чете."], ["Ein lesendes Kind sitzt im Zug.", "Едно четящо дете седи във влака."]],
+  "versuchen": [["Ich versuche es noch einmal.", "Ще опитам още веднъж."], ["Versuch mal den Kuchen!", "Опитай тортата!"], ["Er hat es versucht.", "Той опита."]],
+  "Versuch": [["Das ist ein guter Versuch.", "Това е добър опит."], ["Beim dritten Versuch hat es geklappt.", "На третия опит се получи."], ["Ein Versuch lohnt sich.", "Опитът си заслужава."]],
+  "wehen": [["Der Wind weht.", "Вятърът духа."], ["Heute weht ein kalter Wind.", "Днес духа студен вятър."], ["An der Nordsee weht oft der Wind.", "На Северно море често духа вятър."]],
+  "sondern": [["Ich fahre nicht nach Italien, sondern ich fliege nach Japan.", "Не пътувам до Италия, а летя до Япония."]],
+  "teuer": [["Frankreich ist teurer als die Türkei.", "Франция е по-скъпа от Турция."]],
+  "billig": [["Die Türkei ist am billigsten.", "Турция е най-евтина."]],
+  "schwimmen": [["Wir sind im Meer geschwommen.", "Плувахме в морето."]],
+  "leise": [["Mach bitte das Radio leiser!", "Намали радиото, моля!"]],
+});
+Object.assign(LEX, {
+  vielen: "много (Dativ мн.ч.)", passkontrolle: "паспортна проверка", österreich: "Австрия", gebe: "давам; gebe aus = харча", ausgegeben: "похарчил", laut: "според; силен", sparen: "пестят", buchung: "резервация",
+  dinge: "неща", weniger: "по-малко", angekommen: "пристигнал", worauf: "на какво", wichtig: "важен", spielt: "играе", ruhig: "тих, спокоен", ruhigen: "тихо (einen ruhigen Ort)", zwischen: "между",
+  preiswerte: "изгодна, евтина", prozent: "процента", behalten: "задържам", wechselgeld: "ресто", adac: "ADAC (германски автоклуб)", länder: "страни", getestet: "тествал", teste: "тествай!", zufrieden: "доволен",
+  bekommen: "получаваме", sprich: "говори! (sprechen)", schneidet: "реже; schneidet ab = представя се", abgeschnitten: "представил се; отрязан", schneid: "режи! (schneiden)", brot: "хляб", testsieger: "победител в теста",
+  türkei: "Турция", preis: "награда; цена", kunden: "клиенти", kaufenden: "купуващите", garten: "градина", lesendes: "четящо", versuch: "опитай! / опит", geklappt: "получило се (klappen)", dritten: "третия",
+  kalter: "студен", wind: "вятър", japan: "Япония", fliege: "летя", geschwommen: "плувал", radio: "радио", leiser: "по-тихо", frankreich: "Франция", teurer: "по-скъп", billigsten: "най-евтин (am billigsten)",
+  italien: "Италия", resultate: "резултати", ergebnisse: "резултати", unterschiede: "разлики",
+});
+Object.assign(LEX, { lohnt: "заслужава си (es lohnt sich)", billige: "евтина", testete: "тества (testen)", billiger: "по-евтин", partizip: "причастие", i: "I (първо)", infinitiv: "инфинитив", d: "-d (окончание)", überraschende: "изненадващи", kunden: "клиенти" });
+Object.assign(LEX, { schwamm: "плува (schwimmen, минало)" });

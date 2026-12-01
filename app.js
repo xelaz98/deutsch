@@ -215,6 +215,7 @@ function audioTexts() {
   if (typeof ex16Texts === "function") ex16Texts().forEach((t) => texts.add(t));
   if (typeof ex17Texts === "function") ex17Texts().forEach((t) => texts.add(t));
   if (typeof ex18Texts === "function") ex18Texts().forEach((t) => texts.add(t));
+  if (typeof exWSTexts === "function") exWSTexts().forEach((t) => texts.add(t));
   if (typeof HOMEWORK !== "undefined") HOMEWORK.forEach((h) => { texts.add(h.de); h.sample.forEach(([de]) => texts.add(de)); });
   SOUNDS.forEach(([, list]) => list.forEach(([, , , ex]) => ex.forEach((w) => texts.add(w))));
   [...Array(21).keys(), 30, 40, 50, 60, 70, 80, 90, 100, 1000].forEach((n) => texts.add(num2de(n)));
@@ -469,12 +470,13 @@ document.addEventListener("dblclick", (e) => {
 });
 
 // ───────── рамка ─────────
-const TABS = [["heute", "◎", "Heute"], ["lernen", "▶", "Lernen"], ["dict", "Aa", "Wortschatz"], ["grammar", "§", "Grammatik"], ["tabellen", "▦", "Tabellen"], ["fort", "↗", "Fortschritt"],
+const TABS = [["start", "🏠", "Начало"], ["lessons", "📚", "Уроци"], ["practice", "✍️", "Упражнения"], ["help", "📖", "Помощ"],
+  ["heute", "◎", "Днешен план"], ["lernen", "▶", "Учене"], ["dict", "Aa", "Речник"], ["grammar", "§", "Правила"], ["tabellen", "▦", "Таблици"], ["fort", "↗", "Напредък"],
   ["home", "🧭", "Път по уроци"], ["review", "🔁", "Преговор"], ["games", "🎮", "Игри"],
   ["ex", "🏋️", "Всички упражнения"], ["cards", "🃏", "Карти"], ["basics", "🔤", "Основи"], ["verbs", "⚙️", "Глаголи"], ["quiz", "✍️", "Бърз тест"]];
-const TOP_MAIN = ["heute", "lernen", "dict", "grammar", "tabellen", "fort"], BOTTOM_MAIN = TOP_MAIN;
+const TOP_MAIN = ["start", "lessons", "practice", "help"], BOTTOM_MAIN = TOP_MAIN;
 const tabInfo = (k) => TABS.find((t) => t[0] === k);
-if (!tabInfo(S.tab)) S.tab = "heute";
+if (!tabInfo(S.tab) || ["heute", "lernen"].includes(S.tab)) S.tab = "start";
 function renderNav() {
   const btn = (k) => { const [, ic, l] = tabInfo(k); return `<button data-tab="${k}" class="${S.tab === k ? "on" : ""}"><span class="ni">${ic}</span><span class="nl">${l}</span></button>`; };
   const inMore = !TOP_MAIN.includes(S.tab), inMoreB = !BOTTOM_MAIN.includes(S.tab);
@@ -483,7 +485,7 @@ function renderNav() {
   $("#tabbar").innerHTML = BOTTOM_MAIN.map(btn).join("");
   const h = (e) => { const b = e.target.closest("[data-tab]"); if (b) return go(b.dataset.tab); if (e.target.closest("[data-more]")) openMore(); };
   $("#nav").onclick = h; $("#tabbar").onclick = h;
-  $(".brand").onclick = () => go("heute");
+  $(".brand").onclick = () => go("start");
   const mb = $("#moreBtn"); if (mb) mb.onclick = openMore;
   const sb = $("#searchBtn"); if (sb) sb.onclick = () => openSearch();
 }
@@ -586,12 +588,12 @@ function openLessons() {
     lastY = y;
   }, { passive: true });
 }
-function go(tab) { if (!tabInfo(tab)) tab = "heute"; renderStats(); S.tab = tab; store.set("tab", tab); closePanel(); closeSheet(true); renderNav(); renderSub(); render(); window.scrollTo(0, 0); $("#top")?.classList.remove("hide"); }
+function go(tab) { if (!tabInfo(tab)) tab = "start"; if (tab === "lessons" && S.tab !== "lessons") curLesson = null; renderStats(); S.tab = tab; store.set("tab", tab); closePanel(); closeSheet(true); renderNav(); renderSub(); render(); window.scrollTo(0, 0); $("#top")?.classList.remove("hide"); }
 function render() {
   stopAudio();
   keyHandler = null; view.onclick = null; activeQuiz = null;
   if (S.tab !== "games") stopGame();
-  ({ heute: renderHeute, lernen: renderLernen, fort: renderFort, tabellen: renderTabellen, home: renderPath, review: renderReview, games: renderGames, basics: renderBasics, ex: renderExercises, dict: renderWort, cards: renderCardsHome, quiz: renderQuizHome, verbs: renderVerbs, grammar: renderGrammar })[S.tab]();
+  ({ start: renderStart, lessons: renderLessons, practice: renderPractice, help: renderHelp, heute: renderHeute, lernen: renderLernen, fort: renderFort, tabellen: renderTabellen, home: renderPath, review: renderReview, games: renderGames, basics: renderBasics, ex: renderExercises, dict: renderWort, cards: renderCardsHome, quiz: renderQuizHome, verbs: renderVerbs, grammar: renderGrammar })[S.tab]();
 }
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;

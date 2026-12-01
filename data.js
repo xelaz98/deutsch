@@ -23,6 +23,7 @@ const LESSONS = [
   { id: 16, date: "24.11.2026", title: "Ремонт и уговорка, телевизия, противоположности, dürfen, смесени глаголи" },
   { id: 17, date: "26.11.2026", title: "Времето и сезоните, denn, пътуване (wohin?), дрехи, lassen, Dativ-глаголи" },
   { id: 18, date: "28.11.2026", title: "Wie geht es dir? · в магазина (dieser, цветове) · транспорт · разказ за пътуване (womit?)" },
+  { id: 19, date: "01.12.2026", title: "Пари и пътуване, сравнение (teurer als), Partizip I, sondern" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -2577,6 +2578,74 @@ V("planen", "планирам", ["plane", "planst", "plant", "planen", "plant", 
 V("gewinnen", "печеля", ["gewinne", "gewinnst", "gewinnt", "gewinnen", "gewinnt", "gewinnen"], "ge- е част от думата (не представка за Perfekt!) · gewann · hat gewonnen");
 W("phrase", "gewinnen – gewann – hat gewonnen", "печеля – спечелих – спечелил съм", "силен глагол: i → a → o");
 W("phrase", "im Lotto gewinnen", "печеля от лотарията", "das Lotto → im Lotto");
+
+
+L(19); T("Пътуване: качване, слизане, граница");
+N("die", "Grenze", "Grenzen", "граница", "an der Grenze = на границата · An vielen Grenzen gibt es keine Passkontrolle mehr.");
+V("einsteigen", "качвам се (в превоз)", ["steige ein", "steigst ein", "steigt ein", "steigen ein", "steigt ein", "steigen ein"], "einsteigen in + Akk: in den Bus einsteigen · ist eingestiegen");
+V("aussteigen", "слизам (от превоз)", ["steige aus", "steigst aus", "steigt aus", "steigen aus", "steigt aus", "steigen aus"], "aussteigen aus + Dat: aus dem Bus aussteigen · ist ausgestiegen");
+V("umsteigen", "прекачвам се", ["steige um", "steigst um", "steigt um", "steigen um", "steigt um", "steigen um"], "umsteigen in + Akk: in den Zug nach Berlin umsteigen · ist umgestiegen");
+W("phrase", "einsteigen in + Akk", "качвам се в", "in den Zug, in die Bahn, in das (ins) Auto");
+W("phrase", "aussteigen aus + Dat", "слизам от", "aus dem Zug, aus der Bahn, aus dem Auto");
+
+T("Пари и пътуване (Teil B)");
+W("phrase", "es lohnt sich", "заслужава си", "Die Reise lohnt sich. = Пътуването си заслужава.");
+W("phrase", "es lohnt sich nicht", "не си заслужава", "");
+W("phrase", "Geld ausgeben", "харча пари", "ausgeben – gab aus – hat ausgegeben · Im Urlaub gebe ich viel Geld aus.");
+V("ausgeben", "харча", ["gebe aus", "gibst aus", "gibt aus", "geben aus", "gebt aus", "geben aus"], "разделим · e → i · hat ausgegeben");
+N("die", "Studie", "Studien", "проучване", "Eine Studie bestätigt: …");
+V("bestätigen", "потвърждавам", ["bestätige", "bestätigst", "bestätigt", "bestätigen", "bestätigt", "bestätigen"], "be- не се отделя · hat bestätigt");
+W("adv", "gleichzeitig", "едновременно", "gleich + die Zeit · Gleichzeitig achten die Menschen weniger auf Qualität.");
+W("phrase", "achten auf + Akk", "обръщам внимание на", "Ich achte auf die Qualität. · Worauf achtest du?");
+V("achten", "обръщам внимание", ["achte", "achtest", "achtet", "achten", "achtet", "achten"], "achten auf + Akk · hat geachtet");
+N("die", "Qualität", "Qualitäten", "качество", "-tät → die");
+N("die", "Sauberkeit", null, "чистота", "sauber + -keit → die");
+N("die", "Ruhe", null, "спокойствие, тишина", "Lass mich in Ruhe!");
+N("der", "Urlaubsort", "Urlaubsorte", "място за почивка, курорт", "der Urlaub + der Ort");
+W("phrase", "eine Rolle spielen", "играя роля, има значение", "Das Wetter spielt eine große Rolle. · … spielt keine Rolle = няма значение");
+N("der", "Unterschied", "Unterschiede", "разлика", "der Unterschied zwischen … und …");
+N("pl", "Ostdeutschen", null, "източногерманците", "die Ostdeutschen (мн.ч.) · der Ostdeutsche");
+N("pl", "Westdeutschen", null, "западногерманците", "die Westdeutschen");
+V("bevorzugen", "предпочитам", ["bevorzuge", "bevorzugst", "bevorzugt", "bevorzugen", "bevorzugt", "bevorzugen"], "= lieber mögen · be- не се отделя · hat bevorzugt");
+N("die", "Unterkunft", "Unterkünfte", "квартира, място за нощувка", "(в бележките „Unterkunf“) · eine preiswerte Unterkunft");
+V("behalten", "запазвам (за себе си)", ["behalte", "behältst", "behält", "behalten", "behaltet", "behalten"], "a → ä · be- не се отделя · behielt · hat behalten");
+
+T("Сравнение: teurer als, so … wie (B5)");
+V("testen", "тествам", ["teste", "testest", "testet", "testen", "testet", "testen"], "testete · hat getestet");
+W("phrase", "testen – testete – hat getestet", "тествам – тествах – тествал съм", "корен на -t → -ete-, ge-…-et");
+W("phrase", "teuer – teurer – am teuersten", "скъп – по-скъп – най-скъп", "teuer губи e: teurer (не „teuerer“)");
+W("phrase", "billig – billiger – am billigsten", "евтин – по-евтин – най-евтин", "правилно сравнение");
+W("adj", "teuer", "скъп", "teurer – am teuersten");
+W("adj", "billig", "евтин", "billiger – am billigsten");
+N("das", "Resultat", "Resultate", "резултат", "= das Ergebnis");
+N("das", "Ergebnis", "Ergebnisse", "резултат", "-nis → мн.ч. -nisse");
+N("der", "Urlauber", "Urlauber", "отпускар, турист", "der Urlaub + -er");
+W("phrase", "viel – mehr – am meisten", "много – повече – най-много", "неправилно сравнение");
+W("phrase", "so viel wie", "колкото (толкова, колкото)", "еднакво: so + основна форма + wie · Ich verdiene so viel wie du.");
+W("phrase", "mehr als", "повече от", "различно: сравнителна степен + als · Frankreich ist teurer als die Türkei.");
+W("adj", "deutlich", "ясен, явен", "Die Unterschiede sind sehr deutlich.");
+W("phrase", "bei einem Test gut abschneiden", "представям се добре на тест", "(в бележките „anschneiden“ — правилно е abschneiden) · Deutschland schneidet gut ab.");
+V("abschneiden", "представям се (на тест); отрязвам", ["schneide ab", "schneidest ab", "schneidet ab", "schneiden ab", "schneidet ab", "schneiden ab"], "разделим · schnitt ab · hat abgeschnitten");
+N("der", "Sieger", "Sieger", "победител", "der Testsieger = победителят в теста");
+W("phrase", "gern – lieber – am liebsten", "с удоволствие – по-скоро – най-много", "неправилно сравнение");
+W("phrase", "leise – leiser", "тих – по-тих", "Mach bitte das Radio leiser!");
+W("adj", "leise", "тих", "≠ laut");
+
+T("Partizip I: überraschend, lesend");
+W("phrase", "Partizip I: Infinitiv + d", "сегашно причастие: инфинитив + -d", "überraschen + d → überraschend (изненадващ) · kaufen + d → kaufend");
+W("adj", "überraschend", "изненадващ, изненадващо", "überraschende Resultate = изненадващи резултати");
+W("word", "kaufend", "купуващ", "Partizip I от kaufen");
+W("word", "lesend", "четящ", "Partizip I от lesen · ein lesendes Kind");
+W("phrase", "überraschende Resultate", "изненадващи резултати", "Partizip I като прилагателно → с окончание: überraschend-e");
+
+T("Свързване: sondern, aber, oder, und, denn");
+W("word", "sondern", "а (след отрицание)", "nicht …, sondern … · Ich fahre nicht nach Italien, sondern ich fliege nach Japan.");
+V("versuchen", "опитвам", ["versuche", "versuchst", "versucht", "versuchen", "versucht", "versuchen"], "ver- не се отделя · hat versucht");
+N("der", "Versuch", "Versuche", "опит", "Das ist ein guter Versuch.");
+W("phrase", "es scheint mir", "струва ми се", "Es scheint mir, dass … / Das scheint mir richtig.");
+W("phrase", "schwimmen – schwamm – ist geschwommen", "плувам – плувах – плувал съм", "(в бележките „schamm“) · Perfekt често със sein (движение)");
+V("schwimmen", "плувам", ["schwimme", "schwimmst", "schwimmt", "schwimmen", "schwimmt", "schwimmen"], "schwamm · ist/hat geschwommen");
+V("wehen", "духа (вятър)", ["wehe", "wehst", "weht", "wehen", "weht", "wehen"], "Der Wind weht. · hat geweht");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");

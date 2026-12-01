@@ -122,16 +122,18 @@ const WS = [
   { id: "gentrans", src: "∞", topic: "zeiten", title: "Нов лист: превод на изречения", instr: "Преведи на немски (в минало — Perfekt).", gen: () => shuffle(Z3).slice(0, 10).map((z) => { const r = z3(z); return [z[5], r.perf, [r.praet]]; }) },
 ];
 let wsCur = null;
-function startWS(id) {
+function startWS(id, opts = {}) {
   const W = WS.find((x) => x.id === id); if (!W) return;
-  wsCur = { W, items: W.gen ? W.gen() : W.items, done: false };
-  if (S.tab !== "lernen") { S.tab = "lernen"; store.set("tab", "lernen"); renderNav(); }
+  const back = opts.back || (wsCur && wsCur.back) || null;
+  wsCur = { W, items: W.gen ? W.gen() : W.items, done: false, back };
+  const tb = curLesson != null && S.tab === "lessons" ? "lessons" : "practice";
+  if (S.tab !== tb) { S.tab = tb; store.set("tab", tb); renderNav(); }
   drawWS(); window.scrollTo(0, 0);
 }
 function drawWS() {
   const { W, items } = wsCur, ws = (W.ex ? [W.ex] : []);
   view.innerHTML = `<div class="hx wsheet">
-    <button class="link" id="wsback">← Работни листове</button>
+    <button class="link" id="wsback">← Назад</button>
     <div class="ws-h"><span class="ws-src">${esc(W.src)}</span><div><h1 class="hx-h1" style="margin:0">${esc(W.title)}</h1><div class="muted">${esc(W.instr)}${GRAMMAR.find((g) => g.id === W.topic) ? ` · <button class="link" id="wsrule">📐 правилото</button>` : ""}</div></div></div>
     ${ws.map(([p, a]) => `<div class="ws-row ws-ex"><span class="ws-n">•</span><div class="ws-p">${wsPrompt(p)}</div><div class="ws-a"><i>${esc(a)}</i></div></div>`).join("")}
     ${items.map(([p], k) => `<div class="ws-row" data-k="${k}"><span class="ws-n">${k + 1}.</span><div class="ws-p">${wsPrompt(p)}</div><div class="ws-a"><input class="ws-in" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><div class="ws-fb"></div></div></div>`).join("")}
@@ -141,13 +143,13 @@ function drawWS() {
   let last = null;
   view.querySelectorAll(".ws-in").forEach((inp) => { inp.onfocus = () => (last = inp); inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); const nx = view.querySelector(`.ws-in[data-k="${+inp.dataset.k + 1}"]`); nx ? nx.focus() : checkWS(); } }; });
   view.querySelector(".ws-in")?.focus();
-  $("#wsback").onclick = () => renderWSList();
+  $("#wsback").onclick = () => (wsCur.back ? wsCur.back() : go("practice"));
   $("#wsrule") && ($("#wsrule").onclick = () => { gTopic = W.topic; store.set("gTopic", gTopic); go("grammar"); });
   $("#wscheck").onclick = checkWS; $("#wsshow").onclick = () => checkWS(true);
-  $("#wsnew") && ($("#wsnew").onclick = () => startWS(W.id));
+  $("#wsnew") && ($("#wsnew").onclick = () => startWS(W.id, { back: wsCur.back }));
   view.querySelector(".ws-uml").onmousedown = (e) => e.preventDefault();
   view.querySelector(".ws-uml").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b || !last) return; const [a, z] = [last.selectionStart, last.selectionEnd]; last.value = last.value.slice(0, a) + b.dataset.c + last.value.slice(z); last.focus(); last.setSelectionRange(a + 1, a + 1); };
-  keyHandler = (e) => { if (e.key === "Escape") renderWSList(); };
+  keyHandler = (e) => { if (e.key === "Escape") $("#wsback").click(); };
 }
 // инфинитивите в задачата — оцветени
 const wsPrompt = (p) => esc(p).replace(/\(([a-zäöüß]+)\)/g, '(<b class="ws-v">$1</b>)').replace(/ – ([a-zäöüß ]+?)$/, (m, v) => ` – <b class="ws-v">${v}</b>`);
@@ -192,6 +194,7 @@ function searchIndex() {
   WS.forEach((w) => ix.push({ t: "Работен лист", ic: "📝", l: `${w.src} · ${w.title}`, s: (w.title + " " + w.instr + " " + w.src).toLowerCase(), go: () => startWS(w.id) }));
   EXAMS.forEach((E) => ix.push({ t: "Изпит", ic: E.ic, l: E.t, s: (E.t + " " + E.d).toLowerCase(), go: () => startExam(E.k) }));
   EX_TYPES.filter((x) => x.gen).forEach((x) => ix.push({ t: "Упражнение", ic: x.ic, l: x.t, s: (x.t + " " + (x.d || "")).toLowerCase(), go: () => startEx(x.k, { tab: "lernen", back: () => go("lernen") }) }));
+  LESSONS.forEach((l) => ix.push({ t: "Урок", ic: "📚", l: `Урок ${l.id}: ${l.title}`, s: (l.title + " урок " + l.id + " " + (typeof NOTES !== "undefined" && NOTES[l.id] ? NOTES[l.id].s.replace(/<[^>]+>/g, " ") : "")).toLowerCase(), go: () => openLesson(l.id) }));
   [["tabellen", "Tabellen — всички таблици A1–A2"], ["heute", "Heute — какво учим днес"], ["lernen", "Lernen"], ["dict", "Wortschatz — речник"], ["grammar", "Grammatik"], ["fort", "Fortschritt — напредък"], ["home", "Път по уроци"], ["review", "Преговор, грешките ми"], ["games", "Игри"], ["cards", "Карти"], ["basics", "Основи: азбука, звуци, числа"]]
     .forEach(([k, l]) => ix.push({ t: "Раздел", ic: "→", l, s: l.toLowerCase(), go: () => go(k) }));
   return ix;
