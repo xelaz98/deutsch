@@ -2005,3 +2005,23 @@ Object.assign(LEX, {
 });
 Object.assign(LEX, { lohnt: "заслужава си (es lohnt sich)", billige: "евтина", testete: "тества (testen)", billiger: "по-евтин", partizip: "причастие", i: "I (първо)", infinitiv: "инфинитив", d: "-d (окончание)", überraschende: "изненадващи", kunden: "клиенти" });
 Object.assign(LEX, { schwamm: "плува (schwimmen, минало)" });
+
+// ───────── урок 20 ─────────
+addEx({
+  "Iran": [["Wir fahren in den Iran.", "Пътуваме до Иран."], ["Wir sind momentan im Iran.", "В момента сме в Иран."], ["Er kommt aus dem Iran.", "Той е от Иран."]],
+  "Irak": [["Sie fliegt in den Irak.", "Тя лети до Ирак."], ["Im Irak ist es im Sommer sehr heiß.", "В Ирак през лятото е много горещо."], ["Mein Kollege kommt aus dem Irak.", "Колегата ми е от Ирак."]],
+  "Sudan": [["Der Sudan liegt in Afrika.", "Судан се намира в Африка."], ["Im Sudan ist es heiß.", "В Судан е горещо."], ["Er arbeitet im Sudan.", "Той работи в Судан."]],
+  "momentan": [["Momentan habe ich keine Zeit.", "В момента нямам време."], ["Wir sind momentan im Urlaub.", "В момента сме в отпуска."], ["Er arbeitet momentan in Berlin.", "В момента той работи в Берлин."]],
+  "beitragen": [["Jeder kann etwas beitragen.", "Всеки може да допринесе с нещо."], ["Sport trägt zur Gesundheit bei.", "Спортът допринася за здравето."], ["Sie hat viel zum Projekt beigetragen.", "Тя допринесе много за проекта."]],
+  "betragen": [["Die Temperatur beträgt 19 Grad.", "Температурата е 19 градуса."], ["Der Preis beträgt 50 Euro.", "Цената е 50 евро."], ["Die Tageshöchsttemperatur beträgt 25 Grad.", "Максималната температура е 25 градуса."]],
+  "packen": [["Ich packe meinen Koffer.", "Събирам куфара си."], ["Hast du schon gepackt?", "Събра ли вече багажа?"], ["Wir packen die Sonnencreme ein.", "Слагаме слънцезащитния крем."]],
+  "lieben": [["Ich liebe den Sommer.", "Обичам лятото."]],
+  "mitnehmen": [["Nimm den Fotoapparat mit!", "Вземи фотоапарата!"]],
+});
+Object.assign(LEX, {
+  wollte: "исках (wollen)", gewollt: "искал (wollen)", holte: "взе; holte ab = взех (abholen)", achtete: "обърна внимание (achten)", geachtet: "обърнал внимание", abgefahren: "тръгнал (abfahren)", probierte: "пробва; probierte an", trug: "носеше; trug bei = допринесе",
+  beigetragen: "допринесъл", betrug: "възлизаше (betragen)", bestätigte: "потвърди", dankte: "благодари", gedankt: "благодарил", flog: "летя (fliegen, минало)", fror: "мръзнеше (frieren)", gefroren: "замръзнал",
+  gehörte: "принадлежеше", hasste: "мразеше", gehasst: "мразил", half: "помогна (helfen)", liebte: "обичаше", geliebt: "обичал", nahm: "взе; nahm mit = взе със себе си", mitgenommen: "взел със себе си", passte: "ставаше (passen)",
+  gepasst: "ставал", packte: "опакова", gepackt: "опаковал", regnete: "валеше", schien: "грееше (scheinen)", schneite: "валеше сняг", stieg: "качи се; stieg um = прекачи се", tauschte: "замени; tauschte um", zurückgegeben: "върнал",
+  afrika: "Африка", jeder: "всеки", etwas: "нещо", projekt: "проект", zur: "към (zu der)", grad: "градуса", preis: "цена", hände: "ръцете (die Hand)", wasser: "вода",
+});

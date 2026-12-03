@@ -24,6 +24,7 @@ const LESSONS = [
   { id: 17, date: "26.11.2026", title: "Времето и сезоните, denn, пътуване (wohin?), дрехи, lassen, Dativ-глаголи" },
   { id: 18, date: "28.11.2026", title: "Wie geht es dir? · в магазина (dieser, цветове) · транспорт · разказ за пътуване (womit?)" },
   { id: 19, date: "01.12.2026", title: "Пари и пътуване, сравнение (teurer als), Partizip I, sondern" },
+  { id: 20, date: "03.12.2026", title: "Kleines Wörterbuch der Verben (трите форми) · in den Iran / im Iran · транспорт" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -2646,6 +2647,68 @@ W("phrase", "es scheint mir", "струва ми се", "Es scheint mir, dass �
 W("phrase", "schwimmen – schwamm – ist geschwommen", "плувам – плувах – плувал съм", "(в бележките „schamm“) · Perfekt често със sein (движение)");
 V("schwimmen", "плувам", ["schwimme", "schwimmst", "schwimmt", "schwimmen", "schwimmt", "schwimmen"], "schwamm · ist/hat geschwommen");
 V("wehen", "духа (вятър)", ["wehe", "wehst", "weht", "wehen", "weht", "wehen"], "Der Wind weht. · hat geweht");
+
+
+L(20); T("Транспорт: повторение (Kapitel 6, A26)");
+N("die", "Tankstelle", "Tankstellen", "бензиностанция", "");
+N("der", "Bahnhof", "Bahnhöfe", "гара", "(в бележките „Bahhof“) · o → ö в мн.ч.");
+N("die", "Haltestelle", "Haltestellen", "спирка", "");
+N("der", "Flugplan", "Flugpläne", "разписание на полетите", "(в бележките „Flugpan“)");
+N("der", "Führerschein", "Führerscheine", "шофьорска книжка", "");
+N("die", "Passkontrolle", "Passkontrollen", "паспортна проверка", "");
+N("der", "Fahrgast", "Fahrgäste", "пътник", "a → ä в мн.ч.");
+N("der", "Fahrkartenschalter", "Fahrkartenschalter", "билетно гише", "мн.ч. без окончание");
+N("die", "Autobahn", "Autobahnen", "магистрала", "");
+N("der", "Flughafen", "Flughäfen", "летище", "");
+N("der", "Sitzplatz", "Sitzplätze", "място за сядане", "a → ä в мн.ч.");
+
+T("Държави с член: in den Iran / im Iran");
+N("der", "Iran", null, "Иран", "държава с член (мъжки род) → in den Iran (накъде) · im Iran (къде) · aus dem Iran");
+N("der", "Irak", null, "Ирак", "in den Irak · im Irak");
+N("der", "Sudan", null, "Судан", "(в бележките „Südan“) · in den Sudan · im Sudan");
+W("phrase", "Wir fahren in den Iran.", "Пътуваме до Иран.", "wohin? → in + Akk: der Iran → in den Iran");
+W("phrase", "Wir sind momentan im Iran.", "В момента сме в Иран.", "wo? → in + Dat: in dem → im Iran · momentan = в момента");
+W("adv", "momentan", "в момента", "= jetzt, gerade");
+
+T("Kleines Wörterbuch der Verben (D2) — трите форми");
+W("phrase", "wollen – wollte – hat gewollt", "искам – исках – искал съм", "модален: ich will, du willst, er will · в минало почти винаги wollte");
+W("phrase", "Ich wollte dich anrufen.", "Исках да ти се обадя.", "wollte + инфинитив в края");
+W("phrase", "abholen – holte ab – hat abgeholt", "вземам (някого) – взех – взел съм", "разделим, слаб");
+W("phrase", "achten – achtete – hat geachtet", "обръщам внимание – обърнах – обърнал съм", "корен на -t → -ete- / ge-…-et · du achtest");
+W("phrase", "abfahren – fuhr ab – ist abgefahren", "тръгвам – тръгнах – тръгнал съм", "разделим, силен, движение → sein · du fährst ab");
+W("phrase", "ankommen – kam an – ist angekommen", "пристигам – пристигнах – пристигнал съм", "(в бележките „kam - an“ — представката е отделно: kam an)");
+W("phrase", "anprobieren – probierte an – hat anprobiert", "пробвам – пробвах – пробвал съм", "разделим + -ieren → без ge-");
+W("phrase", "ausgeben – gab aus – hat ausgegeben", "харча – похарчих – похарчил съм", "du gibst aus (e → i)");
+W("phrase", "beitragen – trug bei – hat beigetragen", "допринасям – допринесох – допринесъл съм", "разделим: bei + tragen · du trägst bei");
+V("beitragen", "допринасям", ["trage bei", "trägst bei", "trägt bei", "tragen bei", "tragt bei", "tragen bei"], "beitragen zu + Dat · a → ä");
+W("phrase", "betragen – betrug – hat betragen", "възлизам на, е (число)", "Die Temperatur beträgt 19 Grad. · be- → без ge-, Partizip = инфинитив");
+V("betragen", "възлиза на, е (за числа)", ["betrage", "beträgst", "beträgt", "betragen", "betragt", "betragen"], "почти само er/sie: beträgt");
+W("phrase", "bestätigen – bestätigte – hat bestätigt", "потвърждавам", "be- → без ge-");
+W("phrase", "danken – dankte – hat gedankt", "благодаря – благодарих – благодарил съм", "+ Dativ: Ich danke dir.");
+W("phrase", "fliegen – flog – ist geflogen", "летя – летях – летял съм", "движение → sein");
+V("fliegen", "летя", ["fliege", "fliegst", "fliegt", "fliegen", "fliegt", "fliegen"], "flog · ist geflogen");
+W("phrase", "frieren – fror – hat gefroren", "мръзна – мръзнах – мръзнал съм", "„замръзна“ (вода) → ist gefroren");
+W("phrase", "Das Wasser ist gefroren.", "Водата замръзна.", "промяна на състоянието → sein");
+W("phrase", "Mir haben die Hände gefroren.", "Ръцете ми замръзнаха.", "mir = Dativ (на мен) · тук с haben (усещане)");
+W("phrase", "gefallen – gefiel – hat gefallen", "харесвам се – хареса – харесал", "+ Dativ: Die Jacke gefällt mir.");
+W("phrase", "gehören – gehörte – hat gehört", "принадлежа", "ge- е част от думата → Partizip: gehört (без второ ge-)");
+W("phrase", "hassen – hasste – hat gehasst", "мразя – мразих – мразил съм", "ss: du hasst, er hasst");
+W("phrase", "helfen – half – hat geholfen", "помагам – помогнах – помогнал съм", "(в бележките „hilf“ — това е повелително: Hilf mir! Минало е half) · du hilfst");
+W("phrase", "lassen – ließ – hat gelassen", "оставям – оставих – оставил съм", "du lässt");
+W("phrase", "lieben – liebte – hat geliebt", "обичам – обичах – обичал съм", "слаб глагол");
+V("lieben", "обичам", ["liebe", "liebst", "liebt", "lieben", "liebt", "lieben"], "den Sommer lieben · Ich liebe dich.");
+W("phrase", "mitnehmen – nahm mit – hat mitgenommen", "вземам със себе си – взех – взел съм", "du nimmst mit (e → i, mm)");
+V("mitnehmen", "вземам със себе си", ["nehme mit", "nimmst mit", "nimmt mit", "nehmen mit", "nehmt mit", "nehmen mit"], "разделим · Nimm den Regenschirm mit!");
+W("phrase", "passen – passte – hat gepasst", "ставам (по размер)", "+ Dativ: Die Schuhe passen mir.");
+W("phrase", "packen – packte – hat gepackt", "опаковам, стягам (багаж)", "den Koffer packen");
+V("packen", "опаковам, събирам (багаж)", ["packe", "packst", "packt", "packen", "packt", "packen"], "den Koffer packen · hat gepackt");
+W("phrase", "regnen – regnete – hat geregnet", "вали – валеше – валяло е", "само es: es regnet, es hat geregnet");
+W("phrase", "scheinen – schien – hat geschienen", "грее – грееше – грял", "(в бележките „scheinte – gescheint“ — правилно е силен глагол: schien, geschienen)");
+W("phrase", "schneien – schneite – hat geschneit", "вали сняг – валеше сняг", "(в бележките „geschnet“ — правилно geschneit)");
+W("phrase", "testen – testete – hat getestet", "тествам", "корен на -t → -ete- / ge-…-et");
+W("phrase", "umsteigen – stieg um – ist umgestiegen", "прекачвам се – прекачих се – прекачил съм се", "разделим, движение → sein");
+W("phrase", "umtauschen – tauschte um – hat umgetauscht", "заменям – замених – заменил съм", "(в бележките „tauschte - um“ — представката е отделно: tauschte um)");
+W("phrase", "zurückgeben – gab zurück – hat zurückgegeben", "връщам – върнах – върнал съм", "du gibst zurück");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");

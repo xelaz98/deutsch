@@ -1397,6 +1397,7 @@ function startEx(k, opts = {}) {
 function exBack() { const b = exSess && exSess.opts.back; exSess = null; if (b) b(); else renderExercises(); }
 function drawEx() {
   const s = exSess;
+  if (s.opts.endless && s.i >= s.qs.length - 2) s.qs.push(...s.opts.endless());
   if (s.i >= s.qs.length) return exDone();
   const q = s.qs[s.i];
   let answered = false;
@@ -1423,12 +1424,13 @@ function drawEx() {
   }
   else body = `<div class="oline" id="ol"></div><div class="opool" id="op"></div>`;
   view.innerHTML = `<div class="stage exstage">
-    <div class="pinfo"><span><button class="link" id="exback">← ${esc(s.title)}</button></span><span>${s.i + 1} / ${s.qs.length}${s.opts.exam ? " · изпит" : " · ✓ " + s.score}</span></div>
-    <div class="prog"><i style="width:${(s.i / s.qs.length) * 100}%"></i></div>
+    <div class="pinfo"><span><button class="link" id="exback">← ${esc(s.title)}</button></span><span>${s.opts.endless ? `✓ ${s.score} от ${s.i}${s.i ? " · " + Math.round((s.score / s.i) * 100) + "%" : ""} · <button class="link" id="exstop">край</button>` : `${s.i + 1} / ${s.qs.length}${s.opts.exam ? " · изпит" : " · ✓ " + s.score}`}</span></div>
+    <div class="prog"><i style="width:${s.opts.endless ? 100 : (s.i / s.qs.length) * 100}%"></i></div>
     <div class="card excard" style="cursor:default"><div class="extask">${q.task}</div>${q.prompt || ""}</div>
     ${body}<div class="exfb" id="fb"></div>
     <div class="keys">${q.kind === "mc" ? "1–" + q.options.length + " – отговор · " : q.kind === "order" ? "цъкни думите поред · Backspace – махни · " : q.kind === "bank" ? "цъкни празното място, после думата · " : q.kind === "match" ? "цъкни немска дума, после превода ѝ · " : ""}Enter – напред · Esc – назад</div></div>`;
   $("#exback").onclick = exBack;
+  $("#exstop") && ($("#exstop").onclick = () => { s.qs.length = s.i; exDone(); });
   if (q.autoSay) setTimeout(() => speak(q.autoSay, { auto: true }), 150);
   const pd = view.querySelector("[data-play-dlg]");
   if (pd) pd.onclick = (e) => { e.stopPropagation(); playSequence(q.dlg.lines.map((l) => l[1]), null, 350); };

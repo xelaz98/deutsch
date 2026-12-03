@@ -38,6 +38,7 @@ function renderStart() {
     <p class="gx-sub">Какво ще правим днес?</p>
     <button class="gx-big" id="sgo"><span class="gx-ic">▶</span><span><b>${P.learned ? "Продължи да учиш" : "Започни от първия урок"}</b><small>${P.learned ? `${n ? n + " думи чакат повторение · " : ""}приложението само избира какво ти трябва` : "думи, после малко граматика и упражнения"}</small></span></button>
     ${last ? `<button class="gx-card gx-last" data-lesson="${last.id}"><span class="gx-num">${last.id}</span><span><small>Последният урок · ${esc(last.date || "")}</small><b>${esc(last.title)}</b><span class="gx-note">${NOTES[last.id] ? NOTES[last.id].s.replace(/<[^>]+>/g, "").slice(0, 140) + "…" : ""}</span></span><span class="gx-arr">→</span></button>` : ""}
+    <button class="gx-card" data-endless="1"><span class="gx-num">♾️</span><span><b>Безкраен тест</b><small>всичко научено досега — думи, граматика, листове, смесено</small></span><span class="gx-arr">→</span></button>
     <div class="gx-tiles">
       <button class="gx-tile" data-go="lessons"><span>📚</span><b>Уроци</b><small>какво сме учили и обяснено просто</small></button>
       <button class="gx-tile" data-go="practice"><span>✍️</span><b>Упражнения</b><small>листове като в учебника</small></button>
@@ -48,7 +49,7 @@ function renderStart() {
   </div>`;
   if (typeof bindHW === "function") bindHW();
   $("#sgo").onclick = () => (P.learned ? startDaily() : openLesson(1));
-  view.onclick = (e) => { const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go); const l = e.target.closest("[data-lesson]"); if (l) openLesson(+l.dataset.lesson); };
+  view.onclick = (e) => { if (e.target.closest("[data-endless]")) return startEndless(); const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go); const l = e.target.closest("[data-lesson]"); if (l) openLesson(+l.dataset.lesson); };
   keyHandler = (e) => { if (e.key === "Enter") { e.preventDefault(); $("#sgo").click(); } };
 }
 
@@ -81,11 +82,13 @@ function renderLesson(id) {
       <button class="gx-step" data-act="ws"><span>3</span><b>Попълни листовете</b><small>${wsL.length} като в учебника</small></button>
       <button class="gx-step" data-act="test"><span>4</span><b>Провери се</b><small>тест на урока</small></button>
     </div>
+    <button class="gx-big gx-endless" data-act="endless"><span class="gx-ic">♾️</span><span><b>Безкраен тест по урока</b><small>думи, граматика и листове — смесено, докато спреш</small></span></button>
     ${gs.length ? `<h2 class="gx-h2" id="lgram">📐 Граматиката от урока</h2>${gs.map((g) => `<details class="gx-g"><summary>${g.icon} ${esc(g.title)} ${gMastery ? gMastery(g.id) : ""}</summary><div class="gbody gx-gbody">${g.html}</div>
       <div class="gx-gex">${(G2EX[g.id] || []).filter((k) => !String(k).startsWith("ws:")).map(exByK).filter(Boolean).slice(0, 4).map((t) => `<button class="btn" data-ex="${t.k}">${t.ic} ${esc(t.t)}</button>`).join("")}${WS.filter((w) => w.topic === g.id).slice(0, 4).map((w) => `<button class="btn" data-ws="${w.id}">📝 ${esc(w.src)} · ${esc(w.title)}</button>`).join("")}</div></details>`).join("")}` : ""}
     <h2 class="gx-h2" id="lws">📝 Упражнения като в учебника</h2>
     ${wsL.length ? `<div class="gx-list">${wsL.map((w) => `<button class="gx-row" data-ws="${w.id}"><span class="gx-src">${esc(w.src)}</span><span class="gx-rt"><b>${esc(w.title)}</b><small>${esc(w.instr)}${w.gen ? " · всеки път нови изречения" : ""}</small></span>${badge(pctOf("ws:" + w.id))}</button>`).join("")}</div>` : `<p class="muted">За този урок няма лист от учебника — виж упражненията отдолу.</p>`}
     ${exs.length ? `<h2 class="gx-h2">🏋️ Още упражнения от урока</h2><div class="gx-chips">${exs.map((t) => `<button class="gx-chip" data-ex="${t.k}">${t.ic} ${esc(t.t)}${badge(pctOf(t.k))}</button>`).join("")}</div>` : ""}
+    ${lessonVerbItems(id).length ? `<h2 class="gx-h2">📒 Kleines Wörterbuch der Verben <small class="muted">(глаголите от урока)</small></h2><div class="tbscroll">${verbDictHTML(lessonVerbItems(id))}</div>` : ""}
     <h2 class="gx-h2">📖 Думите от урока (${words.length})</h2>
     <div class="gx-words">${words.slice(0, 40).map((it) => `<button class="gx-w" data-open="${esc(it.id)}">${emojiOf(it) || ""}<span>${deHTML(it)}</span><small>${esc(firstBg(it.bg))}</small></button>`).join("")}</div>
     ${words.length > 40 ? `<button class="btn" id="lall">Покажи всички ${words.length} думи</button>` : ""}
@@ -94,7 +97,7 @@ function renderLesson(id) {
   $("#lall") && ($("#lall").onclick = () => { $(".gx-words").innerHTML = words.map((it) => `<button class="gx-w" data-open="${esc(it.id)}">${emojiOf(it) || ""}<span>${deHTML(it)}</span><small>${esc(firstBg(it.bg))}</small></button>`).join(""); $("#lall").remove(); });
   view.onclick = (e) => {
     const a = e.target.closest("[data-act]");
-    if (a) { const k = a.dataset.act; if (k === "learn") return runStep(id, "learn"); if (k === "test") return runStep(id, "test"); const t = document.getElementById(k === "gram" ? "lgram" : "lws"); if (t) { t.scrollIntoView({ behavior: "smooth" }); if (k === "gram") t.nextElementSibling?.setAttribute("open", ""); } return; }
+    if (a) { const k = a.dataset.act; if (k === "learn") return runStep(id, "learn"); if (k === "test") return runStep(id, "test"); if (k === "endless") return startEndless(id); const t = document.getElementById(k === "gram" ? "lgram" : "lws"); if (t) { t.scrollIntoView({ behavior: "smooth" }); if (k === "gram") t.nextElementSibling?.setAttribute("open", ""); } return; }
     const w = e.target.closest("[data-ws]"); if (w) return startWS(w.dataset.ws, { back: () => openLesson(id) });
     const x = e.target.closest("[data-ex]"); if (x) return startEx(x.dataset.ex, { tab: "lessons", back: () => openLesson(id) });
     const sp = e.target.closest(".gx-gbody .spk"); if (sp) speak(sp.textContent.replace(/\(.*?\)/g, "").replace(/[Ѐ-ӿ]+/g, "").replace(/[→=+−]/g, ","));
@@ -123,6 +126,7 @@ function renderPractice() {
   }).filter((b) => b.ws.length || b.ex.length);
   const byLesson = [...LESSONS].reverse().filter((l) => lessonWS(l.id).length || (unitOf(l.id) && unitOf(l.id).ex.length));
   view.innerHTML = `<div class="gx"><h1 class="gx-h1">Упражнения</h1><p class="gx-sub">Избери тема. 📝 = лист като в учебника (пишеш всички отговори, после „Провери“). 🏋️ = бързи задачи една по една.</p>
+    <button class="gx-big gx-endless" data-endless="1"><span class="gx-ic">♾️</span><span><b>Безкраен тест</b><small>смесено от всички научени уроци, докато спреш</small></span></button>
     <div class="gx-seg"><button data-m="topic" class="${pracMode === "topic" ? "on" : ""}">По теми</button><button data-m="lesson" class="${pracMode === "lesson" ? "on" : ""}">По уроци</button><button data-m="exam">Изпити</button></div>
     ${pracMode === "topic" ? blocks.map((b) => `<details class="gx-cat" ${b.name.startsWith("Минало") ? "open" : ""}><summary><span>${b.ic}</span><b>${esc(b.name)}</b><small>${b.ws.length + b.ex.length}</small></summary>
         <div class="gx-list">${b.ws.map((w) => `<button class="gx-row" data-ws="${w.id}"><span class="gx-src">📝</span><span class="gx-rt"><b>${esc(w.title)}</b><small>${esc(w.src)} · ${esc(w.instr)}</small></span>${badge(pctOf("ws:" + w.id))}</button>`).join("")}
@@ -132,6 +136,7 @@ function renderPractice() {
       : `<div class="gx-list">${EXAMS.map((E) => `<button class="gx-row" data-exam="${E.k}"><span class="gx-src">${E.ic}</span><span class="gx-rt"><b>${esc(E.t)}</b><small>${esc(E.d)}</small></span></button>`).join("")}</div>`}
   </div>`;
   view.onclick = (e) => {
+    if (e.target.closest("[data-endless]")) return startEndless();
     const m = e.target.closest("[data-m]"); if (m) { pracMode = m.dataset.m; return renderPractice(); }
     const w = e.target.closest("[data-ws]"); if (w) return startWS(w.dataset.ws, { back: () => go("practice") });
     const x = e.target.closest("[data-ex]"); if (x) return startEx(x.dataset.ex, { tab: "practice", back: () => go("practice") });
@@ -164,3 +169,80 @@ G2EX.komparativ = ["ws-k6komp", "ws-k6part1"]; G2EX.konnektoren = ["ws-k6konn", 
 UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });
 // звук за отговорите от листовете (статичните изцяло, генерираните — голяма извадка)
 function exWSTexts() { const out = new Set(); WS.forEach((W) => { const runs = W.gen ? 25 : 1; for (let r = 0; r < runs; r++) (W.gen ? W.gen() : W.items).forEach(([, a]) => { if (a.split(" ").length > 2) out.add(a); }); }); return [...out]; }
+
+// ───────── урок 20 + ГЛАГОЛЕН РЕЧНИК (като D2 „Kleines Wörterbuch der Verben“) + БЕЗКРАЕН ТЕСТ ─────────
+NOTES[20] = { s: "Повторихме транспорта и научихме <b>трите форми</b> на всички глаголи от Kapitel 6 (Kleines Wörterbuch der Verben). Плюс държавите с член: <i>in <b>den</b> Iran</i> (накъде), <i><b>im</b> Iran</i> (къде).", rule: "Учи всеки глагол по три: <b>fahren – fuhr – ist gefahren</b>. Ако е движение или промяна → <b>ist</b>, иначе → <b>hat</b>.",
+  pain: ["helfen → <b>half</b> (минало), а <b>Hilf!</b> е повелителното.", "scheinen е силен: <b>schien – hat geschienen</b> (не „scheinte“).", "Разделимите в Präteritum: представката е отделно и в края: Der Zug <b>fuhr</b> um 8 Uhr <b>ab</b>.", "Държави с член: <b>der</b> Iran, Irak, Sudan, Libanon · <b>die</b> Schweiz, Türkei, USA."] };
+Object.entries({ wollen: ["wollte", "h", "gewollt", "искам"], achten: ["achtete", "h", "geachtet", "обръщам внимание"], anprobieren: ["probierte an", "h", "anprobiert", "пробвам"], ausgeben: ["gab aus", "h", "ausgegeben", "харча"],
+  beitragen: ["trug bei", "h", "beigetragen", "допринасям"], betragen: ["betrug", "h", "betragen", "възлиза на"], bestätigen: ["bestätigte", "h", "bestätigt", "потвърждавам"], fliegen: ["flog", "s", "geflogen", "летя"], frieren: ["fror", "h", "gefroren", "мръзна"],
+  gehören: ["gehörte", "h", "gehört", "принадлежа"], hassen: ["hasste", "h", "gehasst", "мразя"], helfen: ["half", "h", "geholfen", "помагам"], lassen: ["ließ", "h", "gelassen", "оставям"], lieben: ["liebte", "h", "geliebt", "обичам"],
+  mitnehmen: ["nahm mit", "h", "mitgenommen", "вземам със себе си"], passen: ["passte", "h", "gepasst", "ставам"], packen: ["packte", "h", "gepackt", "опаковам"], regnen: ["regnete", "h", "geregnet", "вали"], scheinen: ["schien", "h", "geschienen", "грее"],
+  schneien: ["schneite", "h", "geschneit", "вали сняг"], umtauschen: ["tauschte um", "h", "umgetauscht", "заменям"], zurückgeben: ["gab zurück", "h", "zurückgegeben", "връщам"], testen: ["testete", "h", "getestet", "тествам"], gefallen: ["gefiel", "h", "gefallen", "харесвам се"] })
+  .forEach(([k, v]) => { if (!V3[k]) V3[k] = v; const p = v[2], rule = /^(be|ver|er|ge(?!h|f)|über|zer|ent)/.test(k) && !p.startsWith("ge") ? "ins" : /ieren$/.test(k) ? "ier" : v[0].includes(" ") ? "sep" : /te$/.test(v[0]) ? (/et$/.test(p) ? "wt" : "w") : "s"; if (!PERF[p]) PERF[p] = [k, v[1], rule]; });
+const KAP_VERBS = { 20: ["wollen", "abholen", "achten", "abfahren", "ankommen", "anprobieren", "ausgeben", "beitragen", "betragen", "bestätigen", "danken", "fliegen", "frieren", "gefallen", "gehören", "hassen", "helfen", "lassen", "lieben", "mitnehmen", "passen", "packen", "regnen", "scheinen", "schneien", "testen", "umsteigen", "umtauschen", "zurückgeben"] };
+// глаголите на урок: собствените му + тези от тройките „x – y – z“
+function lessonVerbItems(id) {
+  const names = new Set(KAP_VERBS[id] || []);
+  ITEMS.filter((i) => i.lessons.includes(id)).forEach((i) => { if (i.type === "verb") names.add(i.de); const m = i.de.match(/^([a-zäöüß]+) – /); if (m) names.add(m[1]); });
+  return [...names].map((n) => ITEMS.find((i) => i.type === "verb" && i.de === n && i.forms)).filter(Boolean);
+}
+// неправилна форма = различна от правилото → оцветена
+function irrMark(it, i) {
+  const f = it.forms[i], [v, pre] = f.split(" "), core = it.de.replace(new RegExp(`^${pre || ""}`), ""), st = core.replace(/e?n$/, "");
+  const reg = [st + "e", st + (/[td]$/.test(st) ? "est" : /[sßzx]$/.test(st) ? "t" : "st"), st + (/[td]$/.test(st) ? "et" : "t"), core, st + (/[td]$/.test(st) ? "et" : "t"), core][i];
+  return (v === reg || (["sein", "haben"].includes(it.de) && false) ? esc(v) : `<b class="m-vow">${esc(v)}</b>`) + (pre ? " " + mk("pre", pre) : "");
+}
+function verbDictHTML(items, opts = {}) {
+  if (!items.length) return "";
+  return `<table class="g tbx vdict"><tr><th>глагол</th><th>ich · du · er/sie/es</th><th>wir · ihr · sie/Sie</th>${opts.past !== false ? "<th>минало</th>" : ""}</tr>${items.map((it) => {
+    const v3 = V3[it.de], ex = (it.note || "").split("·").map((x) => x.trim()).find((x) => /^[a-zäöüß ]*[A-ZÄÖÜ]?[a-zäöüß ]+ (\w+)$/.test(x) && x.includes(" ") && !/[→=]/.test(x));
+    return `<tr><td class="rh"><b>${esc(it.de)}</b><small class="vd-bg">${esc(firstBg(it.bg))}</small></td>
+      <td>ich ${irrMark(it, 0)}<br>du ${irrMark(it, 1)}<br>er ${irrMark(it, 2)}</td><td>wir ${irrMark(it, 3)}<br>ihr ${irrMark(it, 4)}<br>sie ${irrMark(it, 5)}</td>
+      ${opts.past !== false ? `<td>${v3 ? `${esc(v3[0])}<br>${v3[1] === "s" ? '<b class="bad">ist</b>' : "hat"} ${partHTML(v3[2])}` : `<span class="muted">—</span>`}</td>` : ""}</tr>`; }).join("")}</table>
+    <p class="muted" style="font-size:13px">Оцветено <b class="m-vow">жълто</b> = неправилна форма (не по правилото) · <b class="bad">ist</b> = Perfekt със sein. Цъкни ред, за да го чуеш.</p>`;
+}
+TABLES.push({ cat: "verb", id: "vdict-all", lvl: "A1", t: "Kleines Wörterbuch der Verben — всички глаголи от уроците",
+  why: "Всеки глагол: сегашно време по лица и миналото (Präteritum + Perfekt). Жълтите форми са неправилни — тях учи наизуст.",
+  get html() { return verbDictHTML(ITEMS.filter((i) => i.type === "verb" && i.forms && !i.de.includes(" ") && V3[i.de]).sort((a, b) => a.de.localeCompare(b.de, "de"))); } });
+// лист „трите форми“ за всеки урок
+LESSONS.forEach((l) => {
+  const vs = () => lessonVerbItems(l.id).filter((i) => V3[i.de]); if (vs().length < 3) return;
+  const W = { id: "stamm" + l.id, src: "∞", lesson: l.id, topic: "perfekt", title: `Трите форми на глаголите (${l.id ? "урок " + l.id : "основи"})`, instr: "Напиши Präteritum и Perfekt, разделени със запетая: fuhr ab, ist abgefahren", ex: ["fahren", "fuhr, ist gefahren"],
+    gen: () => shuffle(vs()).slice(0, 10).map((it) => { const v = V3[it.de]; return [`${it.de} (${firstBg(it.bg)})`, `${v[0]}, ${v[1] === "s" ? "ist" : "hat"} ${v[2]}`]; }) };
+  if (!WS.some((w) => w.id === W.id)) { WS.push(W); EX_TYPES.push({ k: "ws-" + W.id, skill: "Работни листове", ic: "📝", t: W.title, d: W.instr, wsid: W.id, gen: () => { const [p, a] = rnd(W.gen());
+    return { kind: "type", mode: "use", exk: "ws:" + W.id, task: esc(W.instr), prompt: `<div class="exs">${esc(p)}</div>`, answer: a, long: true, check: (v) => CK.checkDe(v, a), say: a, explain: typeof wsWhy === "function" ? wsWhy(a) : "" }; } }); }
+});
+// лист D2: попълни таблицата (ich/du/er …) — всеки път други глаголи и лица
+WS.push({ id: "d2k6", src: "D2", lesson: 20, topic: "verbs", title: "Kleines Wörterbuch der Verben (Kapitel 6)", instr: "Напиши формата на глагола за лицето (разделимите — с представката отделно).", ex: ["du ___ (abfahren)", "fährst ab"],
+  gen: () => shuffle(KAP_VERBS[20].map((n) => ITEMS.find((i) => i.type === "verb" && i.de === n && i.forms)).filter((it) => it && !["regnen", "schneien", "betragen"].includes(it.de))).slice(0, 12).map((it) => { const [p, i] = rnd(PERS6); return [`${p} ___ (${it.de})`, it.forms[i]]; }) });
+UNIT_MAP[20] = { g: ["perfektbildung", "praeteritum", "wohin"], ex: ["ws-d2k6", "ws-stamm20", "stamm", "praet", "praetkonj", "perfhs", "partizip", "wohin"] };
+UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });
+WS.forEach((W) => { const k = "ws-" + W.id; if (EX_TYPES.some((t) => t.k === k)) return;
+  EX_TYPES.push({ k, skill: "Работни листове", ic: "📝", t: `${W.src} · ${W.title}`, d: W.instr, wsid: W.id, gen: () => { const its = W.gen ? W.gen() : W.items; const [p, a, alts] = rnd(its);
+    return { kind: "type", mode: "use", exk: "ws:" + W.id, task: esc(W.instr), prompt: `<div class="exs">${esc(p)}</div>`, answer: a, long: a.split(" ").length > 2, check: (v) => CK.checkDe(v, a, { alts: alts || [] }), explain: "Сравни своя отговор с правилния." }; } }); });
+if (typeof wrapGens === "function") wrapGens();
+
+// ═════ БЕЗКРАЕН ТЕСТ: смесено от всичко научено (или от един урок), докато спреш ═════
+function endlessPool(lessonId) {
+  const ids = lessonId != null ? [lessonId] : LESSONS.filter((l) => ITEMS.some((i) => i.lessons.includes(l.id) && MEM.get(i.id))).map((l) => l.id);
+  const lessons = ids.length ? ids : [Math.max(...LESSONS.map((l) => l.id))];
+  const ks = [...new Set(lessons.flatMap((id) => [...((UNIT_MAP[id] || {}).ex || []), ...WS.filter((w) => w.lesson === id).map((w) => "ws-" + w.id)]))].filter(exByK);
+  const words = ITEMS.filter((i) => lessons.some((id) => i.lessons.includes(id)) && LEARN_TYPES.includes(i.type) && i.bg && !/\s–\s/.test(i.de));
+  return () => {
+    const out = [];
+    for (let n = 0; n < 10; n++) {
+      try {
+        const r = Math.random(); let q;
+        if (r < 0.35 && words.length) { const it = rnd(words); q = Math.random() < 0.5 ? qRecall(it) : qCloze(it) || qRecall(it); }
+        else if (r < 0.42 && words.length) q = qDeBg(rnd(words));
+        else q = exByK(rnd(ks)).gen();
+        if (q && q.kind !== "intro") out.push(q);
+      } catch (e) {}
+    }
+    return out;
+  };
+}
+function startEndless(lessonId) {
+  const more = endlessPool(lessonId), L = lessonId != null ? LESSONS.find((l) => l.id === lessonId) : null;
+  startEx("custom", { qs: more(), endless: more, title: L ? `♾️ Безкраен тест: урок ${L.id}` : "♾️ Безкраен тест: всичко научено", tab: L ? "lessons" : "practice", back: () => (L ? openLesson(L.id) : go("practice")) });
+}
