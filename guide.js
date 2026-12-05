@@ -246,3 +246,10 @@ function startEndless(lessonId) {
   const more = endlessPool(lessonId), L = lessonId != null ? LESSONS.find((l) => l.id === lessonId) : null;
   startEx("custom", { qs: more(), endless: more, title: L ? `♾️ Безкраен тест: урок ${L.id}` : "♾️ Безкраен тест: всичко научено", tab: L ? "lessons" : "practice", back: () => (L ? openLesson(L.id) : go("practice")) });
 }
+// урок 21 (листовете са в ws7.js)
+NOTES[21] = { s: "Жилището: как се описва апартамент от обява (Lage, Miete, Etage, Fahrstuhl), стаите и мебелите, видове къщи (Reihenhaus, Bauernhaus, Stadtvilla) и къде живееш (am Stadtrand, auf dem Land). Голямата граматика: <b>wo? или wohin?</b>", rule: "<b>Wo?</b> (няма движение) → <b>Dativ</b>: Das Buch liegt auf <b>dem</b> Tisch. <b>Wohin?</b> (движение) → <b>Akkusativ</b>: Ich lege das Buch auf <b>den</b> Tisch.",
+  pain: ["stellen/legen/setzen = <b>действието</b> (Akkusativ), stehen/liegen/sitzen = <b>резултатът</b> (Dativ).", "Ich <b>setze mich</b> auf das Sofa (сядам) ≠ Ich <b>sitze</b> auf dem Sofa (седя).", "die Möbel, die Kosten, die Verwandten — само мн.ч.", "Dativ мн.ч. → +n: zwischen den Büchern."] };
+UNIT_MAP[21] = { g: ["wohnen7", "komparativ", "modal"], ex: ["ws-k7c4", "ws-k7c2", "ws-k7vp", "ws-k7c5", "ws-k7c14", "praep", "dativart", "duerfen"] };
+G2EX.wohnen7 = ["ws-k7c4", "ws-k7c2", "ws-k7vp", "ws-k7c5", "ws-k7c1"];
+// накрая: всички листове вече са упражнения → обнови пътя
+UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });

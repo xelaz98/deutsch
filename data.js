@@ -25,6 +25,7 @@ const LESSONS = [
   { id: 18, date: "28.11.2026", title: "Wie geht es dir? · в магазина (dieser, цветове) · транспорт · разказ за пътуване (womit?)" },
   { id: 19, date: "01.12.2026", title: "Пари и пътуване, сравнение (teurer als), Partizip I, sondern" },
   { id: 20, date: "03.12.2026", title: "Kleines Wörterbuch der Verben (трите форми) · in den Iran / im Iran · транспорт" },
+  { id: 21, date: "05.12.2026", title: "Wohnen: обява, стаите, мебелите, stellen/stehen · legen/liegen, видове къщи (Kapitel 7)" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -2709,6 +2710,131 @@ W("phrase", "testen – testete – hat getestet", "тествам", "корен
 W("phrase", "umsteigen – stieg um – ist umgestiegen", "прекачвам се – прекачих се – прекачил съм се", "разделим, движение → sein");
 W("phrase", "umtauschen – tauschte um – hat umgetauscht", "заменям – замених – заменил съм", "(в бележките „tauschte - um“ — представката е отделно: tauschte um)");
 W("phrase", "zurückgeben – gab zurück – hat zurückgegeben", "връщам – върнах – върнал съм", "du gibst zurück");
+
+
+L(21); T("Жилището: обява, наем, околност (Kapitel 7)");
+V("beschreiben", "описвам", ["beschreibe", "beschreibst", "beschreibt", "beschreiben", "beschreibt", "beschreiben"], "be- не се отделя · beschrieb · hat beschrieben");
+N("die", "Lage", "Lagen", "местоположение", "Die Wohnung hat eine gute Lage.");
+N("die", "Anzeige", "Anzeigen", "обява", "eine Anzeige in der Zeitung");
+N("der", "Makler", "Makler", "брокер (на имоти)", "мн.ч. без окончание");
+N("die", "Einrichtung", "Einrichtungen", "обзавеждане", "-ung → die · einrichten = обзавеждам");
+N("die", "Ordnung", null, "ред", "die Hausordnung = правилник на сградата");
+N("die", "Umgebung", "Umgebungen", "околност", "-ung → die");
+N("pl", "Möbel", null, "мебели", "die Möbel (мн.ч.) · ein Möbelstück = една мебел");
+W("phrase", "arbeiten bei + Dat", "работя в/при (фирма)", "Er arbeitet bei Siemens.");
+N("das", "Mehrfamilienhaus", "Mehrfamilienhäuser", "жилищна сграда (за няколко семейства)", "mehr + die Familie + das Haus → das");
+V("mieten", "наемам", ["miete", "mietest", "mietet", "mieten", "mietet", "mieten"], "mietete · hat gemietet");
+W("word", "unter", "под", "unter dem Dach = под покрива (къде? → Dativ)");
+N("das", "Dach", "Dächer", "покрив", "a → ä + er в мн.ч.");
+N("die", "Miete", "Mieten", "наем", "Die Miete beträgt 800 Euro.");
+W("phrase", "Ich habe nicht viel Zeit.", "Нямам много време.", "nicht viel = не много");
+W("phrase", "viele Zimmer", "много стаи", "viele + мн.ч. (броими)");
+
+T("Стаите: wohnen + Zimmer = Wohnzimmer");
+N("das", "Wohnzimmer", "Wohnzimmer", "всекидневна", "wohnen + das Zimmer → das");
+V("sitzen", "седя", ["sitze", "sitzt", "sitzt", "sitzen", "sitzt", "sitzen"], "wo? → Dativ: auf dem Sofa sitzen · saß · hat gesessen");
+W("phrase", "auf dem Sofa sitzen", "седя на дивана", "wo? → Dativ");
+V("sich setzen", "сядам", ["setze mich", "setzt dich", "setzt sich", "setzen uns", "setzt euch", "setzen sich"], "wohin? → Akkusativ: Ich setze mich auf das Sofa.");
+W("phrase", "Ich setze mich auf das Sofa.", "Сядам на дивана.", "движение → Akkusativ (das Sofa)");
+W("phrase", "im Sessel sitzen", "седя в креслото", "im = in dem (Dativ)");
+W("phrase", "in den Sessel setzen", "сядам в креслото", "in den (Akkusativ, движение)");
+N("das", "Esszimmer", "Esszimmer", "трапезария", "essen + das Zimmer");
+W("phrase", "in der Mitte stehen", "стоя в средата", "die Mitte → in der Mitte (Dativ)");
+V("stellen", "слагам (изправено)", ["stelle", "stellst", "stellt", "stellen", "stellt", "stellen"], "wohin? → Akkusativ · stellen (слагам) ↔ stehen (стои)");
+W("phrase", "Ich stelle das Buch in das Regal.", "Слагам книгата на рафта.", "движение → Akkusativ · → Das Buch steht im Regal.");
+N("der", "Esstisch", "Esstische", "маса за хранене", "");
+N("der", "Stuhl", "Stühle", "стол", "u → ü в мн.ч.");
+W("word", "mit", "с (+ Dativ)", "mit dem Tisch, mit der Küche");
+N("das", "Schlafzimmer", "Schlafzimmer", "спалня", "schlafen + das Zimmer");
+W("adj", "ruhig", "тих, спокоен", "Das Schlafzimmer ist ruhig.");
+N("der", "Flur", "Flure", "коридор", "(в бележките „Flüre“ — мн.ч. е die Flure)");
+W("word", "zu", "към, до (+ Dativ)", "zur Küche, zum Bad");
+N("die", "Küche", "Küchen", "кухня", "");
+N("der", "Hobbykoch", "Hobbyköche", "готвач любител", "o → ö в мн.ч.");
+V("zubereiten", "приготвям (храна)", ["bereite zu", "bereitest zu", "bereitet zu", "bereiten zu", "bereitet zu", "bereiten zu"], "разделим · hat zubereitet");
+N("der", "Herd", "Herde", "печка (котлони)", "");
+N("das", "Überraschungsmenü", "Überraschungsmenüs", "меню изненада", "");
+N("das", "Badezimmer", "Badezimmer", "баня", "= das Bad");
+N("das", "Bad", "Bäder", "баня", "a → ä + er");
+N("das", "Fenster", "Fenster", "прозорец", "");
+N("das", "Arbeitszimmer", "Arbeitszimmer", "кабинет", "мн.ч. без окончание");
+N("das", "Lieblingszimmer", "Lieblingszimmer", "любима стая", "Lieblings- = любим");
+N("das", "Kinderzimmer", "Kinderzimmer", "детска стая", "");
+N("das", "Gästezimmer", "Gästezimmer", "стая за гости", "");
+N("der", "Balkon", "Balkone", "балкон", "(мн.ч. и Balkons)");
+N("die", "Terrasse", "Terrassen", "тераса", "");
+N("das", "Hochhaus", "Hochhäuser", "висока сграда, блок", "hoch + das Haus");
+N("die", "Etage", "Etagen", "етаж", "in der 2. Etage = на 2-ри етаж · произнася се „етаже“");
+N("der", "Fahrstuhl", "Fahrstühle", "асансьор", "fahren + der Stuhl");
+W("phrase", "auf dem Boden", "на пода", "wo? → Dativ");
+N("der", "Sofatisch", "Sofatische", "холна масичка", "(в бележките „das Sofatisch“ — правилно е der, както der Tisch)");
+N("das", "Waschbecken", "Waschbecken", "мивка (в банята)", "(в бележките „der“ — правилно е das Becken)");
+W("adj", "nass", "мокър", "(в бележките „naß“ — по новия правопис nass)");
+V("aufhängen", "закачам, простирам", ["hänge auf", "hängst auf", "hängt auf", "hängen auf", "hängt auf", "hängen auf"], "die Wäsche aufhängen · hat aufgehängt");
+N("die", "Wäsche", null, "пране; бельо", "die Wäsche waschen/aufhängen");
+V("waschen", "пера, мия", ["wasche", "wäschst", "wäscht", "waschen", "wascht", "waschen"], "a → ä · wusch · hat gewaschen");
+N("die", "Waschmaschine", "Waschmaschinen", "пералня", "");
+V("feiern", "празнувам", ["feiere", "feierst", "feiert", "feiern", "feiert", "feiern"], "wir feiern (само -n) · hat gefeiert");
+
+T("Видове жилища и къде живея");
+N("die", "Stadtvilla", "Stadtvillen", "градска вила", "");
+N("das", "Bauernhaus", "Bauernhäuser", "селска къща", "der Bauer (селянин) + das Haus");
+N("das", "Reihenhaus", "Reihenhäuser", "редова къща", "die Reihe (ред) + das Haus");
+W("phrase", "am Stadtrand", "в покрайнините", "am = an dem (Dativ)");
+W("phrase", "auf dem Land", "на село", "= auf dem Lande (старинно)");
+V("besitzen", "притежавам", ["besitze", "besitzt", "besitzt", "besitzen", "besitzt", "besitzen"], "be- не се отделя · besaß · hat besessen");
+N("die", "Hektik", null, "бързане, суматоха", "die Hektik der Großstadt");
+N("der", "Lärm", null, "шум", "Lärm stört mich.");
+W("phrase", "niedrige Mieten", "ниски наеми", "niedrig = нисък");
+W("phrase", "öffentliche Verkehrsmittel", "обществен транспорт", "öffentlich = обществен");
+N("das", "Tier", "Tiere", "животно", "");
+W("phrase", "tolle Aussicht", "страхотна гледка", "die Aussicht = гледка");
+V("stören", "преча, безпокоя", ["störe", "störst", "stört", "stören", "stört", "stören"], "+ Akkusativ: Der Lärm stört mich.");
+N("pl", "Verwandten", null, "роднините", "die Verwandten (мн.ч.)");
+W("phrase", "entfernt von + Dat", "отдалечен от", "10 Kilometer vom Zentrum entfernt");
+N("pl", "Kosten", null, "разходи", "die Kosten (само мн.ч.)");
+N("die", "Heizung", "Heizungen", "отопление", "-ung → die");
+N("der", "Strom", null, "ток, електричество", "");
+N("der", "Hausmüll", null, "битови отпадъци", "");
+W("phrase", "in der Nähe von + Dat", "близо до", "in der Nähe vom Bahnhof");
+W("phrase", "im Stadtzentrum", "в центъра", "");
+W("phrase", "im Norden / im Süden / im Westen / im Osten", "на север / юг / запад / изток", "посоките са der → im");
+W("phrase", "liegen – wo? (Dativ)", "лежи / намира се — къде?", "Das Buch liegt auf dem Tisch.");
+W("phrase", "legen – wohin? (Akkusativ)", "слагам (легнало) — накъде?", "Ich lege das Buch auf den Tisch.");
+V("legen", "слагам (легнало)", ["lege", "legst", "legt", "legen", "legt", "legen"], "wohin? → Akkusativ · legen ↔ liegen");
+
+T("Формуляр и къщата (Immobilien)");
+N("pl", "Immobilien", null, "недвижими имоти", "die Immobilien");
+V("ausfüllen", "попълвам", ["fülle aus", "füllst aus", "füllt aus", "füllen aus", "füllt aus", "füllen aus"], "разделим · ein Formular ausfüllen");
+N("das", "Geschlecht", "Geschlechter", "пол", "Ge- → das");
+N("der", "Arbeitgeber", "Arbeitgeber", "работодател", "");
+N("das", "Einkommen", "Einkommen", "доход", "");
+N("die", "Anzahl", null, "брой", "die Anzahl der Zimmer");
+N("das", "Erdgeschoss", "Erdgeschosse", "партер", "(в бележките „Erdgeschoß“ — по новия правопис ss) · im Erdgeschoss");
+N("die", "Ausstattung", "Ausstattungen", "оборудване, обзавеждане", "-ung → die");
+N("der", "Fußboden", "Fußböden", "под", "");
+N("die", "Fußbodenheizung", "Fußbodenheizungen", "подово отопление", "");
+N("die", "Wand", "Wände", "стена", "an der Wand (wo?) · an die Wand (wohin?)");
+N("der", "Keller", "Keller", "мазе", "im Keller");
+N("die", "Treppe", "Treppen", "стълбище", "");
+N("die", "Wohnungstür", "Wohnungstüren", "входна врата на апартамента", "");
+N("der", "Schornstein", "Schornsteine", "комин", "");
+N("das", "Dachfenster", "Dachfenster", "прозорец на покрива", "");
+N("die", "Klingel", "Klingeln", "звънец", "");
+N("der", "Fußgänger", "Fußgänger", "пешеходец", "");
+N("die", "Grünanlage", "Grünanlagen", "зелена площ, парк", "");
+N("die", "Bushaltestelle", "Bushaltestellen", "автобусна спирка", "");
+N("der", "Blumenkasten", "Blumenkästen", "сандъче за цветя", "(в бележките мн.ч. „Blumenkästen“) · a → ä");
+W("phrase", "in der Marienstraße", "на улица „Мариен“", "улица → in der …straße");
+W("phrase", "zu Fuß", "пеша", "");
+N("die", "Straßenbahn", "Straßenbahnen", "трамвай", "mit der Straßenbahn");
+W("phrase", "in der Nähe", "наблизо", "");
+W("phrase", "billiger als", "по-евтин от", "сравнение + als");
+W("phrase", "größer als", "по-голям от", "groß → größer (умлаут)");
+V("besichtigen", "разглеждам (оглед)", ["besichtige", "besichtigst", "besichtigt", "besichtigen", "besichtigt", "besichtigen"], "eine Wohnung besichtigen · hat besichtigt");
+W("phrase", "leidtun", "съжалявам (es tut mir leid)", "Es tut mir leid. · tat leid · hat leidgetan");
+V("erwarten", "очаквам", ["erwarte", "erwartest", "erwartet", "erwarten", "erwartet", "erwarten"], "hat erwartet");
+W("phrase", "einen Termin vereinbaren", "уговарям среща", "");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");
