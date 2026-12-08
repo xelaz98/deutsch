@@ -26,6 +26,7 @@ const LESSONS = [
   { id: 19, date: "01.12.2026", title: "Пари и пътуване, сравнение (teurer als), Partizip I, sondern" },
   { id: 20, date: "03.12.2026", title: "Kleines Wörterbuch der Verben (трите форми) · in den Iran / im Iran · транспорт" },
   { id: 21, date: "05.12.2026", title: "Wohnen: обява, стаите, мебелите, stellen/stehen · legen/liegen, видове къщи (Kapitel 7)" },
+  { id: 22, date: "08.12.2026", title: "Wechselpräpositionen: wo? (Dativ) / wohin? (Akkusativ) · предмети в дома · упътване" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -2835,6 +2836,87 @@ V("besichtigen", "разглеждам (оглед)", ["besichtige", "besichtigs
 W("phrase", "leidtun", "съжалявам (es tut mir leid)", "Es tut mir leid. · tat leid · hat leidgetan");
 V("erwarten", "очаквам", ["erwarte", "erwartest", "erwartet", "erwarten", "erwartet", "erwarten"], "hat erwartet");
 W("phrase", "einen Termin vereinbaren", "уговарям среща", "");
+
+
+L(22); T("Wechselpräpositionen: wo? (Dativ) / wohin? (Akkusativ)");
+N("die", "Präposition", "Präpositionen", "предлог", "-ion → die");
+V("wechseln", "сменям", ["wechsle", "wechselst", "wechselt", "wechseln", "wechselt", "wechseln"], "ich wechsle (e изпада) · Wechselpräpositionen = предлози, които „сменят“ падежа");
+N("der", "Begriff", "Begriffe", "понятие, термин", "");
+N("pl", "Wechselpräpositionen", null, "предлози с два падежа", "in, an, auf, über, unter, vor, hinter, neben, zwischen · wo? → Dativ, wohin? → Akkusativ");
+W("word", "in", "в", "wo? → in dem (im) · wohin? → in das (ins), in den, in die");
+N("die", "Flasche", "Flaschen", "бутилка", "");
+W("q", "Wo steht die Flasche?", "Къде е бутилката?", "– Die Flasche steht im Kühlschrank. (wo? → Dativ)");
+N("der", "Kühlschrank", "Kühlschränke", "хладилник", "a → ä в мн.ч.");
+W("q", "Wo liegen die Bücher?", "Къде са книгите?", "liegen → wo? → Dativ");
+W("phrase", "Die Bücher liegen auf dem Tisch.", "Книгите са на масата.", "der Tisch → auf dem Tisch (Dativ, няма движение)");
+V("hängen", "вися; закачам", ["hänge", "hängst", "hängt", "hängen", "hängt", "hängen"], "вися (wo?, Dativ): hing – hat gehangen · закачам (wohin?, Akk): hängte – hat gehängt");
+W("phrase", "Das Bild hängt an der Wand.", "Картината виси на стената.", "die Wand → an der Wand (Dativ)");
+W("phrase", "Das Bild hängt über dem Sofa.", "Картината виси над дивана.", "das Sofa → über dem Sofa");
+W("phrase", "stehen / liegen / hängen + Dativ (wo?)", "стои / лежи / виси — къде?", "резултат, без движение → Dativ");
+W("phrase", "Die Lampe hängt über dem Sessel.", "Лампата виси над креслото.", "der Sessel → über dem Sessel");
+W("phrase", "Die Maus sitzt neben dem Käse.", "Мишката седи до сиренето.", "der Käse → neben dem Käse");
+W("phrase", "Die Katze liegt unter dem Sessel.", "Котката лежи под креслото.", "der Sessel → unter dem Sessel");
+W("phrase", "Die Maus sitzt zwischen den Flaschen.", "Мишката седи между бутилките.", "мн.ч. Dativ: den Flaschen (вече на -n)");
+W("phrase", "Das Mädchen steht hinter der Gardine.", "Момичето стои зад пердето.", "die Gardine → hinter der Gardine");
+W("phrase", "Die Maus sitzt vor der Flasche.", "Мишката седи пред бутилката.", "die Flasche → vor der Flasche");
+
+T("Предмети в дома");
+N("die", "Tastatur", "Tastaturen", "клавиатура", "");
+N("die", "Mikrowelle", "Mikrowellen", "микровълнова печка", "(в бележките „Microwelle“) · die Welle = вълна");
+N("die", "Welle", "Wellen", "вълна", "");
+N("der", "Tennisschläger", "Tennisschläger", "тенис ракета", "");
+N("das", "Kleid", "Kleider", "рокля", "");
+N("der", "Vogel", "Vögel", "птица", "o → ö в мн.ч.");
+N("der", "Käfig", "Käfige", "клетка", "der Vogelkäfig");
+N("der", "Spiegel", "Spiegel", "огледало", "");
+N("die", "Pfanne", "Pfannen", "тиган", "");
+N("pl", "Socken", null, "чорапи", "die Socke, die Socken");
+N("die", "Schublade", "Schubladen", "чекмедже", "in der Schublade");
+N("die", "Gardine", "Gardinen", "перде", "");
+N("der", "Teppich", "Teppiche", "килим", "");
+N("die", "Stehlampe", "Stehlampen", "лампион", "stehen + die Lampe");
+N("die", "Kommode", "Kommoden", "скрин", "");
+N("der", "Hocker", "Hocker", "табуретка", "");
+
+T("Глаголите: stellen/stehen, legen/liegen, hängen");
+W("phrase", "stellen / hängen / legen + Akkusativ (wohin?)", "слагам изправено / закачам / слагам легнало — накъде?", "действие, движение → Akkusativ");
+W("phrase", "stellen – stellte – hat gestellt", "слагам (изправено)", "слаб глагол, действие → Akkusativ");
+W("phrase", "hängen – hängte – hat gehängt", "закачам", "слаб глагол (действие) → Akkusativ: Ich hänge das Bild an die Wand.");
+W("phrase", "legen – legte – hat gelegt", "слагам (легнало)", "слаб глагол → Akkusativ");
+W("phrase", "stehen – stand – hat gestanden", "стоя", "силен глагол, резултат → Dativ");
+W("phrase", "hängen – hing – hat gehangen", "вися", "силен глагол (резултат) → Dativ: Das Bild hängt an der Wand.");
+W("phrase", "liegen – lag – hat gelegen", "лежа", "силен глагол → Dativ");
+W("phrase", "Die Mutter hängt das Bild an die Wand.", "Майката закача картината на стената.", "действие → Akkusativ: an die Wand");
+N("der", "Fußboden", "Fußböden", "под", "auf dem Fußboden (wo?) · auf den Fußboden (wohin?)");
+V("sich setzen", "сядам", ["setze mich", "setzt dich", "setzt sich", "setzen uns", "setzt euch", "setzen sich"], "wohin? → Akkusativ: Ich setze mich auf den Stuhl.");
+N("das", "Geschirr", null, "съдове", "само ед.ч.");
+N("der", "Geschirrspüler", "Geschirrspüler", "съдомиялна", "= die Spülmaschine");
+V("spülen", "мия съдове", ["spüle", "spülst", "spült", "spülen", "spült", "spülen"], "hat gespült");
+V("anbieten", "предлагам", ["biete an", "bietest an", "bietet an", "bieten an", "bietet an", "bieten an"], "bot an · hat angeboten");
+V("bitten", "моля", ["bitte", "bittest", "bittet", "bitten", "bittet", "bitten"], "bitten um + Akk · bat · hat gebeten");
+
+T("Как да стигна? (упътване)");
+W("phrase", "in der Sonnenstraße", "на улица „Зоне“", "улица → in der …straße");
+W("adv", "dorthin", "натам, дотам", "Wie komme ich dorthin?");
+W("phrase", "am Hauptbahnhof", "на централната гара", "am = an dem");
+W("adj", "weit", "далеч, далечен", "Ist es weit? – Nein, es ist nicht weit.");
+W("phrase", "zu Fuß gehen", "вървя пеша", "");
+N("der", "Haupteingang", "Haupteingänge", "главен вход", "");
+W("phrase", "nach links gehen", "завивам наляво", "");
+N("die", "Kreuzung", "Kreuzungen", "кръстовище", "-ung → die");
+W("phrase", "an der Kreuzung", "на кръстовището", "an + Dativ (wo?)");
+W("phrase", "nach rechts gehen", "завивам надясно", "");
+N("die", "Querstraße", "Querstraßen", "пресечка", "die zweite Querstraße links");
+W("phrase", "in fünf Minuten", "след пет минути", "in + Dativ (време)");
+W("adv", "da", "там; ето", "Da ist der Bahnhof.");
+N("der", "Bürgermeister", "Bürgermeister", "кмет", "");
+N("der", "Weg", "Wege", "път", "Können Sie mir den Weg zeigen?");
+W("adv", "geradeaus", "направо", "Gehen Sie geradeaus!");
+V("abbiegen", "завивам", ["biege ab", "biegst ab", "biegt ab", "biegen ab", "biegt ab", "biegen ab"], "разделим · nach links abbiegen · bog ab · ist abgebogen");
+N("die", "Ampel", "Ampeln", "светофар", "an der Ampel");
+N("der", "Kreisverkehr", "Kreisverkehre", "кръгово кръстовище", "");
+N("der", "Brunnen", "Brunnen", "фонтан; кладенец", "");
+V("überqueren", "пресичам", ["überquere", "überquerst", "überquert", "überqueren", "überquert", "überqueren"], "über- не се отделя · die Straße überqueren · hat überquert");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");

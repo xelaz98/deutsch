@@ -218,8 +218,8 @@ WS.push({ id: "d2k6", src: "D2", lesson: 20, topic: "verbs", title: "Kleines Wö
 UNIT_MAP[20] = { g: ["perfektbildung", "praeteritum", "wohin"], ex: ["ws-d2k6", "ws-stamm20", "stamm", "praet", "praetkonj", "perfhs", "partizip", "wohin"] };
 UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });
 WS.forEach((W) => { const k = "ws-" + W.id; if (EX_TYPES.some((t) => t.k === k)) return;
-  EX_TYPES.push({ k, skill: "Работни листове", ic: "📝", t: `${W.src} · ${W.title}`, d: W.instr, wsid: W.id, gen: () => { const its = W.gen ? W.gen() : W.items; const [p, a, alts] = rnd(its);
-    return { kind: "type", mode: "use", exk: "ws:" + W.id, task: esc(W.instr), prompt: `<div class="exs">${esc(p)}</div>`, answer: a, long: a.split(" ").length > 2, check: (v) => CK.checkDe(v, a, { alts: alts || [] }), explain: "Сравни своя отговор с правилния." }; } }); });
+  EX_TYPES.push({ k, skill: "Работни листове", ic: "📝", t: `${W.src} · ${W.title}`, d: W.instr, wsid: W.id, gen: () => { const its = W.gen ? W.gen() : W.items; const [p, a, alts, xw] = rnd(its);
+    return { kind: "type", mode: "use", exk: "ws:" + W.id, task: esc(W.instr), prompt: `<div class="exs">${esc(p)}</div>`, answer: a, long: a.split(" ").length > 2, check: (v) => CK.checkDe(v, a, { alts: alts || [] }), explain: xw || (typeof wsWhy === "function" && wsWhy(a)) || "Сравни своя отговор с правилния." }; } }); });
 if (typeof wrapGens === "function") wrapGens();
 
 // ═════ БЕЗКРАЕН ТЕСТ: смесено от всичко научено (или от един урок), докато спреш ═════
@@ -251,5 +251,9 @@ NOTES[21] = { s: "Жилището: как се описва апартамен�
   pain: ["stellen/legen/setzen = <b>действието</b> (Akkusativ), stehen/liegen/sitzen = <b>резултатът</b> (Dativ).", "Ich <b>setze mich</b> auf das Sofa (сядам) ≠ Ich <b>sitze</b> auf dem Sofa (седя).", "die Möbel, die Kosten, die Verwandten — само мн.ч.", "Dativ мн.ч. → +n: zwischen den Büchern."] };
 UNIT_MAP[21] = { g: ["wohnen7", "komparativ", "modal"], ex: ["ws-k7c4", "ws-k7c2", "ws-k7vp", "ws-k7c5", "ws-k7c14", "praep", "dativart", "duerfen"] };
 G2EX.wohnen7 = ["ws-k7c4", "ws-k7c2", "ws-k7vp", "ws-k7c5", "ws-k7c1"];
+NOTES[22] = { s: "Предлозите с два падежа (<b>Wechselpräpositionen</b>): in, an, auf, über, unter, vor, hinter, neben, zwischen. Предметите в дома и как да питаш за път (geradeaus, an der Kreuzung links, die zweite Querstraße).", rule: "Питай се: <b>движи ли се нещо?</b> Не (steht, liegt, hängt) → <b>Dativ</b>: auf <b>dem</b> Tisch. Да (stellen, legen, hängen) → <b>Akkusativ</b>: auf <b>den</b> Tisch.",
+  pain: ["В Akkusativ се променя <b>само мъжкият</b> род: der → den. Женският и средният остават: die → die, das → das.", "В Dativ: der/das → <b>dem</b>, die → <b>der</b>, мн.ч. → <b>den</b> + n.", "hängen е и двете: <i>Das Bild hängt</i> (виси, Dativ) · <i>Ich hänge das Bild</i> (закачам, Akkusativ).", "in dem = <b>im</b>, in das = <b>ins</b>, an dem = <b>am</b>, an das = <b>ans</b>."] };
+UNIT_MAP[22] = { g: ["wohnen7", "praep"], ex: ["ws-k7marie", "ws-ww22", "ws-ww22s", "ws-weg22", "ws-k7c2", "ws-k7c4", "ws-k7vp"] };
+G2EX.wohnen7 = ["ws-ww22", "ws-ww22s", "ws-k7marie", "ws-k7c4", "ws-k7c2", "ws-k7vp", "ws-k7c5"];
 // накрая: всички листове вече са упражнения → обнови пътя
 UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });

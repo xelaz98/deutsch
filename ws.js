@@ -156,14 +156,14 @@ const wsPrompt = (p) => esc(p).replace(/\(([a-zäöüß]+)\)/g, '(<b class="ws-v
 function checkWS(reveal) {
   const { W, items } = wsCur; let ok = 0, filled = 0;
   view.querySelectorAll(".ws-in").forEach((inp) => {
-    const k = +inp.dataset.k, [p, ans, alts] = items[k], v = inp.value.trim(), fb = inp.parentElement.querySelector(".ws-fb");
-    if (reveal && !v) { fb.innerHTML = `<span class="muted">→ ${esc(ans)}</span>`; return; }
+    const k = +inp.dataset.k, [p, ans, alts, xwhy] = items[k], v = inp.value.trim(), fb = inp.parentElement.querySelector(".ws-fb");
+    if (reveal && !v) { fb.innerHTML = `<span class="muted">→ ${esc(ans)}</span>${xwhy ? `<div class="muted ws-why">💡 ${xwhy}</div>` : ""}`; return; }
     if (!v) { fb.innerHTML = ""; inp.className = "ws-in"; return; }
     filled++;
     const r = CK.checkDe(v, ans, { alts: alts || [] });
     inp.className = "ws-in " + (r.ok ? (r.level === "typo" ? "typo" : "right") : "wrong");
-    const why = wsWhy(ans);
-    fb.innerHTML = r.ok ? `<span class="ok">✓</span>${r.level !== "exact" && r.msg ? ` <span class="muted">${r.msg}</span>` : ""}` : `<span class="bad">✗</span> ${esc(ans)}${r.msg ? `<div class="muted">${r.msg}</div>` : ""}${why ? `<div class="muted">${why}</div>` : ""}`;
+    const why = xwhy || wsWhy(ans);
+    fb.innerHTML = r.ok ? `<span class="ok">✓</span>${r.level !== "exact" && r.msg ? ` <span class="muted">${r.msg}</span>` : ""}${xwhy ? `<div class="muted ws-why">💡 ${xwhy}</div>` : ""}` : `<span class="bad">✗</span> ${esc(ans)}${r.msg ? `<div class="muted">${r.msg}</div>` : ""}${why ? `<div class="muted">${why}</div>` : ""}`;
     if (r.ok) ok++;
     if (!wsCur.done && typeof recordAnswer === "function") { const vi = Object.keys(V3).find((i) => p.includes(i)); recordAnswer({ kind: "type", mode: "use", exk: "ws:" + W.id, item: vi ? ITEMS.find((x) => x.type === "verb" && x.de === vi) : null, answer: ans, res: r, errCat: r.cat }, r.ok, v); }
   });

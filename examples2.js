@@ -2100,3 +2100,40 @@ addEx({
 Object.assign(LEX, { angenehm: "приятен", aufgehängt: "закачил, простирал", aussicht: "гледка", bäcker: "хлебар", egal: "все едно", einbauküche: "вградена кухня", erlaubt: "разрешен", garderobe: "закачалка, гардероб", gefeiert: "празнувал",
   gemietet: "наел (mieten)", immobilienfirma: "фирма за имоти", leg: "сложи! (legen)", lieblingstier: "любимо животно", männlich: "мъжки", marienstraße: "улица „Мариен“", monatsanfang: "началото на месеца", nähe: "близост (in der Nähe = наблизо)",
   niedrige: "ниски", öffentliche: "обществени", ruhige: "тиха", stadtrand: "покрайнините на града", steil: "стръмен", stell: "сложи! (stellen)", tolle: "страхотна", tonne: "кофа (за боклук)", villa: "вила", weiblich: "женски", zweites: "втора" });
+
+// ───────── урок 22 ─────────
+addEx({
+  "wechseln": [["Kannst du mir 10 Euro wechseln?", "Можеш ли да ми развалиш 10 евро?"], ["Ich wechsle die Wohnung.", "Сменям апартамента."], ["Er hat die Arbeit gewechselt.", "Той смени работата."]],
+  "Begriff": [["Den Begriff kenne ich nicht.", "Не познавам това понятие."], ["Was bedeutet dieser Begriff?", "Какво означава това понятие?"], ["Lernen Sie die neuen Begriffe!", "Научете новите понятия!"]],
+  "Wechselpräpositionen": [["Wechselpräpositionen haben zwei Fälle.", "Предлозите с два падежа имат два падежа."], ["„auf“ ist eine Wechselpräposition.", "„auf“ е предлог с два падежа."], ["Wir lernen heute die Wechselpräpositionen.", "Днес учим предлозите с два падежа."]],
+  "in": [["Die Flasche steht im Kühlschrank.", "Бутилката е в хладилника."], ["Ich stelle die Flasche in den Kühlschrank.", "Слагам бутилката в хладилника."], ["Wir gehen ins Kino.", "Отиваме на кино."]],
+  "hängen": [["Das Bild hängt an der Wand.", "Картината виси на стената."], ["Ich hänge das Bild an die Wand.", "Закачам картината на стената."], ["Die Jacke hängt im Schrank.", "Якето виси в гардероба."]],
+  "Mikrowelle": [["Das Essen steht in der Mikrowelle.", "Храната е в микровълновата."], ["Ich stelle die Milch in die Mikrowelle.", "Слагам млякото в микровълновата."], ["Die Mikrowelle ist kaputt.", "Микровълновата е развалена."]],
+  "Welle": [["Am Meer gibt es große Wellen.", "На морето има големи вълни."], ["Die Wellen sind hoch.", "Вълните са високи."], ["Er surft auf der Welle.", "Той кара сърф на вълната."]],
+  "Tennisschläger": [["Der Tennisschläger liegt im Auto.", "Тенис ракетата е в колата."], ["Ich lege den Tennisschläger in den Schrank.", "Слагам ракетата в гардероба."], ["Ich brauche einen neuen Tennisschläger.", "Трябва ми нова ракета."]],
+  "Vogel": [["Der Vogel sitzt im Käfig.", "Птицата е в клетката."], ["Auf dem Baum singt ein Vogel.", "На дървото пее птица."], ["Wir haben zwei Vögel.", "Имаме две птици."]],
+  "Käfig": [["Der Käfig hängt am Fenster.", "Клетката виси на прозореца."], ["Der Vogel ist im Käfig.", "Птицата е в клетката."], ["Ich hänge den Käfig an die Tür.", "Закачам клетката на вратата."]],
+  "Socken": [["Die Socken liegen unter dem Bett.", "Чорапите са под леглото."], ["Ich lege die Socken in die Schublade.", "Слагам чорапите в чекмеджето."], ["Wo sind meine Socken?", "Къде са ми чорапите?"]],
+  "Schublade": [["Die Löffel liegen in der Schublade.", "Лъжиците са в чекмеджето."], ["Ich lege das Messer in die Schublade.", "Слагам ножа в чекмеджето."], ["Die Schublade ist voll.", "Чекмеджето е пълно."]],
+  "Gardine": [["Das Mädchen steht hinter der Gardine.", "Момичето стои зад пердето."], ["Ich hänge die Gardine an das Fenster.", "Закачам пердето на прозореца."], ["Die Gardinen sind weiß.", "Пердетата са бели."]],
+  "Teppich": [["Der Teppich liegt auf dem Fußboden.", "Килимът е на пода."], ["Marie legt den Teppich in den Flur.", "Мари слага килима в коридора."], ["Der Teppich ist neu.", "Килимът е нов."]],
+  "Stehlampe": [["Die Stehlampe steht neben dem Bett.", "Лампионът е до леглото."], ["Marie stellt die Stehlampe neben das Sofa.", "Мари слага лампиона до дивана."], ["Die Stehlampe ist modern.", "Лампионът е модерен."]],
+  "Kommode": [["Der Computer steht auf der Kommode.", "Компютърът е на скрина."], ["Ich stelle die Vase auf die Kommode.", "Слагам вазата на скрина."], ["Die Socken sind in der Kommode.", "Чорапите са в скрина."]],
+  "Hocker": [["Der Hocker steht neben dem Sofa.", "Табуретката е до дивана."], ["Marie stellt den Hocker vor den Sessel.", "Мари слага табуретката пред креслото."], ["Setz dich auf den Hocker!", "Седни на табуретката!"]],
+  "Geschirrspüler": [["Das Geschirr ist im Geschirrspüler.", "Съдовете са в съдомиялната."], ["Ich stelle die Teller in den Geschirrspüler.", "Слагам чиниите в съдомиялната."], ["Der Geschirrspüler ist kaputt.", "Съдомиялната е развалена."]],
+  "spülen": [["Ich spüle das Geschirr.", "Мия съдовете."], ["Wer spült heute?", "Кой мие днес?"], ["Wir haben schon gespült.", "Вече измихме."]],
+  "bitten": [["Ich bitte dich um Hilfe.", "Моля те за помощ."], ["Darf ich Sie um etwas bitten?", "Може ли да Ви помоля за нещо?"], ["Er hat mich um Geld gebeten.", "Той ме помоли за пари."]],
+  "dorthin": [["Wie komme ich dorthin?", "Как да стигна дотам?"], ["Wir fahren morgen dorthin.", "Утре пътуваме натам."], ["Gehen Sie dorthin!", "Отидете натам!"]],
+  "weit": [["Ist es weit?", "Далеч ли е?"], ["Der Bahnhof ist nicht weit.", "Гарата не е далеч."], ["Wie weit ist es bis zum Zentrum?", "Колко е далеч до центъра?"]],
+  "Haupteingang": [["Wir treffen uns am Haupteingang.", "Срещаме се на главния вход."], ["Der Haupteingang ist links.", "Главният вход е вляво."], ["Gehen Sie zum Haupteingang!", "Отидете до главния вход!"]],
+  "Kreuzung": [["An der Kreuzung gehen Sie nach links.", "На кръстовището завийте наляво."], ["Die Kreuzung ist gefährlich.", "Кръстовището е опасно."], ["Nach der Kreuzung kommt die Post.", "След кръстовището е пощата."]],
+  "Querstraße": [["Nehmen Sie die zweite Querstraße links.", "Хванете втората пресечка вляво."], ["In der nächsten Querstraße ist die Bank.", "На следващата пресечка е банката."], ["Die Querstraße heißt Bachstraße.", "Пресечката се казва Бахщрасе."]],
+  "geradeaus": [["Gehen Sie geradeaus!", "Вървете направо!"], ["Fahren Sie immer geradeaus.", "Карайте все направо."], ["Der Bahnhof ist geradeaus.", "Гарата е направо."]],
+  "abbiegen": [["An der Ampel biegen Sie rechts ab.", "На светофара завийте надясно."], ["Hier dürfen Sie nicht links abbiegen.", "Тук не може да завивате наляво."], ["Wir sind links abgebogen.", "Завихме наляво."]],
+  "Kreisverkehr": [["Am Kreisverkehr nehmen Sie die zweite Ausfahrt.", "На кръговото вземете второто отклонение."], ["Fahren Sie bis zum Kreisverkehr.", "Карайте до кръговото."], ["Der Kreisverkehr ist neu.", "Кръговото е ново."]],
+  "Brunnen": [["Am Brunnen gehen Sie nach rechts.", "При фонтана завийте надясно."], ["Auf dem Platz steht ein Brunnen.", "На площада има фонтан."], ["Wir treffen uns am Brunnen.", "Срещаме се при фонтана."]],
+  "überqueren": [["Überqueren Sie die Straße!", "Пресечете улицата!"], ["Wir überqueren die Kreuzung.", "Пресичаме кръстовището."], ["Hier kann man die Straße überqueren.", "Тук може да се пресече улицата."]],
+});
+Object.assign(LEX, { gewechselt: "сменил", bedeutet: "означава", fälle: "падежи (der Fall)", surft: "кара сърф", löffel: "лъжици", messer: "нож", gebeten: "помолил", treffen: "срещаме се", gefährlich: "опасен", ausfahrt: "изход (от път)", platz: "площад", abgebogen: "завил",
+  baum: "дърво", singt: "пее", zentrum: "центъра", post: "поща", nächsten: "следващата", bachstraße: "Бахщрасе", gespült: "измил", hilfe: "помощ", vase: "ваза", teller: "чинии", marie: "Мари", sonnenstraße: "улица „Зоне“", käse: "сирене", mädchen: "момиче", gestellt: "сложил", gehängt: "закачил", gelegt: "сложил", gestanden: "стоял", gehangen: "висял", gelegen: "лежал", hing: "висеше", lag: "лежеше", hängte: "закачи", stellte: "сложи", legte: "сложи", stand: "стоеше" });
+Object.assign(LEX, { hinter: "зад", setz: "седни! (sich setzen)", wechselpräposition: "предлог с два падежа", zweite: "втората" });
