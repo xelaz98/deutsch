@@ -49,3 +49,8 @@ const WS22 = [
 WS.push(...WS22);
 // и старите листове с wo/wohin получават обяснение „защо“
 (() => { const m = WS.find((w) => w.id === "k7c2"); if (m) { const g0 = m.gen; m.gen = () => g0().map(([p, a, al]) => { const mm = p.match(/\((\w+) · (der|die|das) ([^)]+)\)/); return [p, a, al || [], mm ? whyWW("wo", mm[1], mm[2] === "die" && /n$/.test(mm[3]) && /Bücher|Gardinen/.test(mm[3]) ? "pl" : mm[2], mm[3], "ist") : ""]; }); } })();
+// Hausordnung: man darf / man muss / man darf nicht
+const HO = [["Im Treppenhaus ___ man nicht rauchen.", "darf"], ["Nach 22 Uhr ___ man leise sein.", "muss"], ["Auf dem Balkon ___ man nicht grillen.", "darf"], ["Die Haustür ___ man abends abschließen.", "muss"], ["Man ___ das Treppenhaus sauber halten.", "muss"],
+  ["Im Hof ___ die Kinder spielen.", "dürfen"], ["Fahrräder ___ man im Keller abstellen.", "kann"], ["Man ___ den Hausmüll in die Tonne werfen.", "muss"], ["Tagsüber ___ man Klavier üben.", "darf"], ["Nachts ___ man keine laute Musik hören.", "darf"],
+  ["Jede Woche ___ eine Familie die Treppe reinigen.", "muss"], ["Haustiere ___ man nur mit Erlaubnis haben.", "darf"]];
+WS.push({ id: "haus22", src: "∞", lesson: 22, topic: "modal", title: "Die Hausordnung: man muss / man darf", instr: "Напиши muss, darf, dürfen или kann. „darf nicht“ = забранено, „muss“ = задължително.", gen: () => shuffle(HO).slice(0, 10) });

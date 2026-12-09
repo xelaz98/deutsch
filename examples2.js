@@ -2137,3 +2137,19 @@ addEx({
 Object.assign(LEX, { gewechselt: "сменил", bedeutet: "означава", fälle: "падежи (der Fall)", surft: "кара сърф", löffel: "лъжици", messer: "нож", gebeten: "помолил", treffen: "срещаме се", gefährlich: "опасен", ausfahrt: "изход (от път)", platz: "площад", abgebogen: "завил",
   baum: "дърво", singt: "пее", zentrum: "центъра", post: "поща", nächsten: "следващата", bachstraße: "Бахщрасе", gespült: "измил", hilfe: "помощ", vase: "ваза", teller: "чинии", marie: "Мари", sonnenstraße: "улица „Зоне“", käse: "сирене", mädchen: "момиче", gestellt: "сложил", gehängt: "закачил", gelegt: "сложил", gestanden: "стоял", gehangen: "висял", gelegen: "лежал", hing: "висеше", lag: "лежеше", hängte: "закачи", stellte: "сложи", legte: "сложи", stand: "стоеше" });
 Object.assign(LEX, { hinter: "зад", setz: "седни! (sich setzen)", wechselpräposition: "предлог с два падежа", zweite: "втората" });
+addEx({
+  "Stock": [["Ich wohne im ersten Stock.", "Живея на първия етаж."], ["Das Haus hat drei Stöcke.", "Къщата има три етажа."], ["Im zweiten Stock ist ein Büro.", "На втория етаж има офис."]],
+  "Ausblick": [["Vom Balkon hat man einen tollen Ausblick.", "От балкона има страхотна гледка."], ["Der Ausblick auf die Berge ist schön.", "Гледката към планината е хубава."], ["Das Zimmer hat keinen Ausblick.", "Стаята няма гледка."]],
+  "Treppenhaus": [["Bitte halten Sie das Treppenhaus sauber!", "Моля, поддържайте стълбището чисто!"], ["Im Treppenhaus darf man nicht rauchen.", "На стълбището не се пуши."], ["Das Treppenhaus ist dunkel.", "Стълбището е тъмно."]],
+  "üben": [["Ich übe jeden Tag Deutsch.", "Всеки ден упражнявам немски."], ["Mein Sohn übt Klavier.", "Синът ми свири упражнения на пиано."], ["Wir haben viel geübt.", "Упражнявахме много."]],
+  "Gegend": [["Die Gegend ist ruhig.", "Районът е тих."], ["Wohnen Sie in dieser Gegend?", "Живеете ли в този район?"], ["In der Gegend gibt es viele Geschäfte.", "В района има много магазини."]],
+  "alleine": [["Ich wohne alleine.", "Живея сам."], ["Das Kind spielt alleine.", "Детето играе само."], ["Gehst du alleine ins Kino?", "Сам ли отиваш на кино?"]],
+  "ausgehen": [["Am Samstag gehen wir aus.", "В събота излизаме."], ["Gehst du heute Abend aus?", "Излизаш ли довечера?"], ["Wir sind gestern ausgegangen.", "Вчера излязохме."]],
+  "grillen": [["Im Sommer grillen wir im Garten.", "През лятото печем на скара в градината."], ["Auf dem Balkon darf man nicht grillen.", "На балкона не може да се пече на скара."], ["Wir haben Würstchen gegrillt.", "Изпекохме наденички."]],
+  "reinigen": [["Bitte reinigen Sie die Treppe!", "Моля, почистете стълбите!"], ["Ich reinige das Bad.", "Почиствам банята."], ["Das Treppenhaus wird jede Woche gereinigt.", "Стълбището се почиства всяка седмица."]],
+  "Sicherheit": [["Für Ihre Sicherheit: Schließen Sie die Haustür ab!", "За вашата безопасност: заключвайте входната врата!"], ["Sicherheit ist wichtig.", "Безопасността е важна."], ["Die Sicherheit im Haus ist gut.", "Сигурността в сградата е добра."]],
+  "tagsüber": [["Tagsüber ist es laut.", "През деня е шумно."]],
+  "abschließen": [["Bitte schließen Sie die Haustür ab!", "Моля, заключвайте входната врата!"]],
+});
+Object.assign(LEX, { ersten: "първия", zweiten: "втория", stöcke: "етажи", dieser: "този", würstchen: "наденички", gegrillt: "изпечен на скара", gereinigt: "почистен", wird: "бива, се (пасив)", haustür: "входна врата", schließen: "заключете (abschließen)", klavier: "пиано", geübt: "упражнявал", ausgegangen: "излязъл", samstag: "събота" });
+Object.assign(LEX, { tollen: "страхотна (einen tollen …)", offene: "отворена", jede: "всяка" });

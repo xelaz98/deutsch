@@ -2918,6 +2918,34 @@ N("der", "Kreisverkehr", "Kreisverkehre", "кръгово кръстовище",
 N("der", "Brunnen", "Brunnen", "фонтан; кладенец", "");
 V("überqueren", "пресичам", ["überquere", "überquerst", "überquert", "überqueren", "überquert", "überqueren"], "über- не се отделя · die Straße überqueren · hat überquert");
 
+
+T("Die Hausordnung и описание на къщата");
+W("phrase", "in der Nähe", "наблизо", "");
+W("phrase", "aus dem Jahre …", "от … година", "Das Haus ist aus dem Jahre 1894. · (aus dem Jahr — същото, по-ново)");
+N("die", "Etage", "Etagen", "етаж", "in der dritten Etage");
+N("der", "Stock", "Stöcke", "етаж; бастун", "im ersten Stock = на първия етаж (над партера)");
+N("der", "Ausblick", "Ausblicke", "гледка", "Vom Balkon hat man einen tollen Ausblick.");
+N("das", "Erdgeschoss", "Erdgeschosse", "партер", "im Erdgeschoss");
+W("phrase", "offene Küche", "отворена кухня", "eine offene Küche (без стена към всекидневната)");
+N("der", "Esstisch", "Esstische", "маса за хранене", "");
+W("phrase", "viel – mehr – am meisten", "много – повече – най-много", "");
+N("das", "Treppenhaus", "Treppenhäuser", "стълбищна клетка", "die Treppe + das Haus → das");
+V("üben", "упражнявам", ["übe", "übst", "übt", "üben", "übt", "üben"], "Klavier üben · hat geübt");
+V("stören", "преча, безпокоя", ["störe", "störst", "stört", "stören", "stört", "stören"], "+ Akkusativ: Die Musik stört mich.");
+W("phrase", "es gibt + Akk", "има", "Es gibt einen Garten. (der → einen)");
+N("die", "Gegend", "Gegenden", "район, местност", "eine ruhige Gegend");
+W("adv", "alleine", "сам", "= allein · Ich wohne alleine.");
+V("ausgehen", "излизам (вечер)", ["gehe aus", "gehst aus", "geht aus", "gehen aus", "geht aus", "gehen aus"], "разделим · ging aus · ist ausgegangen");
+W("phrase", "gern – lieber", "с удоволствие – по-скоро", "Ich wohne gern hier, aber lieber auf dem Land.");
+W("adv", "tagsüber", "през деня", "Tagsüber ist es laut, nachts ist es ruhig.");
+N("der", "Lärm", null, "шум", "");
+W("phrase", "sauber halten", "поддържам чисто", "Bitte halten Sie das Treppenhaus sauber!");
+V("abschließen", "заключвам", ["schließe ab", "schließt ab", "schließt ab", "schließen ab", "schließt ab", "schließen ab"], "разделим · die Haustür abschließen · schloss ab · hat abgeschlossen");
+V("grillen", "пека на скара", ["grille", "grillst", "grillt", "grillen", "grillt", "grillen"], "Auf dem Balkon darf man nicht grillen. · hat gegrillt");
+V("reinigen", "почиствам", ["reinige", "reinigst", "reinigt", "reinigen", "reinigt", "reinigen"], "= sauber machen · hat gereinigt");
+N("die", "Sicherheit", null, "безопасност, сигурност", "-heit → die");
+N("die", "Sauberkeit", null, "чистота", "-keit → die");
+
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");
 });
