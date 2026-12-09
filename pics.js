@@ -1211,5 +1211,16 @@ const PICS = {
   "hängen – hängte – hat gehängt": "g-die-mutter-haengt-das-bild-an-die-wand",
   "hängen – hing – hat gehangen": "g-das-bild-haengt-an-der-wand",
   "an der Kreuzung": "g-kreuzung",
+  "Ausblick": "g-ausblick",
+  "üben": "g-ueben",
+  "Gegend": "g-gegend",
+  "alleine": "g-alleine",
+  "ausgehen": "g-ausgehen",
+  "tagsüber": "g-tagsueber",
+  "sauber halten": "g-sauber-halten",
+  "grillen": "g-grillen",
+  "reinigen": "g-reinigen",
+  "Sicherheit": "g-sicherheit",
+  "aus dem Jahre …": "g-aus-dem-jahre",
   // <<< генерирани
 };
