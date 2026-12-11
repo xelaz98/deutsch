@@ -2153,3 +2153,26 @@ addEx({
 });
 Object.assign(LEX, { ersten: "първия", zweiten: "втория", stöcke: "етажи", dieser: "този", würstchen: "наденички", gegrillt: "изпечен на скара", gereinigt: "почистен", wird: "бива, се (пасив)", haustür: "входна врата", schließen: "заключете (abschließen)", klavier: "пиано", geübt: "упражнявал", ausgegangen: "излязъл", samstag: "събота" });
 Object.assign(LEX, { tollen: "страхотна (einen tollen …)", offene: "отворена", jede: "всяка" });
+
+// ───────── урок 23 ─────────
+addEx({
+  "Situation": [["Die Situation ist schwierig.", "Ситуацията е трудна."], ["Wie ist die Situation in Deutschland?", "Каква е ситуацията в Германия?"], ["In dieser Situation brauche ich Hilfe.", "В тази ситуация ми трябва помощ."]],
+  "allein": [["Viele Menschen leben allein.", "Много хора живеят сами."], ["Ich wohne allein.", "Живея сам."], ["50 % der Menschen in Großstädten leben allein.", "50 % от хората в големите градове живеят сами."]],
+  "Haushalt": [["In Deutschland gibt es 36 Millionen Haushalte.", "В Германия има 36 милиона домакинства."], ["Wer macht den Haushalt?", "Кой върши домакинската работа?"], ["Unser Haushalt hat vier Personen.", "Домакинството ни е от четирима души."]],
+  "Einpersonenhaushalt": [["37 % sind Einpersonenhaushalte.", "37 % са домакинства от един човек."], ["In einem Einpersonenhaushalt lebt nur eine Person.", "В едночленно домакинство живее само един човек."], ["Es gibt immer mehr Einpersonenhaushalte.", "Има все повече едночленни домакинства."]],
+  "Person": [["Der Tisch ist für vier Personen.", "Масата е за четирима души."], ["Eine Person zahlt 20 Euro.", "Един човек плаща 20 евро."], ["Wie viele Personen wohnen hier?", "Колко души живеят тук?"]],
+  "Großstadt": [["Ich lebe in einer Großstadt.", "Живея в голям град."], ["In Großstädten ist die Miete hoch.", "В големите градове наемът е висок."], ["Berlin ist eine Großstadt.", "Берлин е голям град."]],
+  "Anteil": [["Der Anteil der Singles ist hoch.", "Делът на самотните е висок."], ["Wie hoch ist der Anteil?", "Колко голям е делът?"], ["Der Anteil der Mieter beträgt 60 Prozent.", "Делът на наемателите е 60 процента."]],
+  "Hälfte": [["Mehr als die Hälfte wohnt zur Miete.", "Повече от половината живеят под наем."], ["Ich esse nur die Hälfte.", "Ям само половината."], ["Die Hälfte der Wohnungen ist klein.", "Половината апартаменти са малки."]],
+  "knapp": [["Knapp 40 % wohnen in Eigentum.", "Почти 40 % живеят в собствено жилище."], ["Die Zeit ist knapp.", "Времето е малко."], ["Das Geld ist knapp.", "Парите са малко."]],
+  "Eigentum": [["Die Wohnung ist mein Eigentum.", "Апартаментът е моя собственост."], ["Wohnen Sie in Eigentum oder zur Miete?", "Живеете в собствено жилище или под наем?"], ["In Spanien leben viele Menschen im Eigentum.", "В Испания много хора живеят в собствено жилище."]],
+  "Mietwohnung": [["Wir wohnen in einer Mietwohnung.", "Живеем в апартамент под наем."], ["Die meisten Deutschen leben in Mietwohnungen.", "Повечето германци живеят в наети апартаменти."], ["Die Mietwohnung ist teuer.", "Апартаментът под наем е скъп."]],
+  "Mieter": [["Die Mieter müssen die Treppe reinigen.", "Наемателите трябва да чистят стълбите."], ["Der neue Mieter ist nett.", "Новият наемател е мил."], ["Mieter wohnen im Durchschnitt zwölf Jahre in einer Wohnung.", "Наемателите живеят средно дванайсет години в едно жилище."]],
+  "Eigentümer": [["Der Eigentümer wohnt im Erdgeschoss.", "Собственикът живее на партера."], ["Wer ist der Eigentümer der Wohnung?", "Кой е собственикът на апартамента?"], ["In Spanien sind viele Menschen Eigentümer.", "В Испания много хора са собственици."]],
+  "beispielsweise": [["Beispielsweise in Italien wohnen viele im Eigentum.", "Например в Италия много хора живеят в собствено жилище."], ["Ich mag Obst, beispielsweise Äpfel.", "Обичам плодове, например ябълки."], ["Es gibt viele Möglichkeiten, beispielsweise eine WG.", "Има много възможности, например общо жилище."]],
+  "Besitzer": [["Der Besitzer verkauft das Haus.", "Собственикът продава къщата."], ["Wer ist der Besitzer des Autos?", "Кой е собственикът на колата?"], ["Der Besitzer wohnt nicht hier.", "Собственикът не живее тук."]],
+  "Abstellraum": [["Die Fahrräder stehen im Abstellraum.", "Колелата са в килера."], ["Die Wohnung hat einen Abstellraum.", "Апартаментът има килер."], ["Ich stelle den Koffer in den Abstellraum.", "Слагам куфара в килера."]],
+  "sich vorbereiten": [["Ich bereite mich auf die Prüfung vor.", "Подготвям се за изпита."], ["Worauf bereitest du dich vor?", "За какво се подготвяш?"]],
+});
+Object.assign(LEX, { schwierig: "труден", millionen: "милиона", singles: "самотни хора", prozent: "процента", verkauft: "продава", des: "на (Genitiv)", autos: "колата (Genitiv)", wg: "общо жилище (Wohngemeinschaft)", möglichkeiten: "възможности", prüfung: "изпит", bereite: "подготвям (vorbereiten)", bereitest: "подготвяш", worauf: "за какво (wo + r + auf)", wonach: "за какво (wo + nach)", womit: "с какво", wem: "кого/на кого (Dativ)", dieser: "тази", fahrräder: "колела", lebend: "живеещ", lebende: "живеещи", heißt: "значи (das heißt)", gegensatz: "противоположност (im Gegensatz zu)", durchschnitt: "средно (im Durchschnitt)", regel: "правило (in der Regel)", fenster: "прозорец" });
+Object.assign(LEX, { großstädten: "големите градове (Dativ мн.ч.)", vorbereiten: "подготвям се" });

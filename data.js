@@ -27,6 +27,7 @@ const LESSONS = [
   { id: 20, date: "03.12.2026", title: "Kleines Wörterbuch der Verben (трите форми) · in den Iran / im Iran · транспорт" },
   { id: 21, date: "05.12.2026", title: "Wohnen: обява, стаите, мебелите, stellen/stehen · legen/liegen, видове къщи (Kapitel 7)" },
   { id: 22, date: "08.12.2026", title: "Wechselpräpositionen: wo? (Dativ) / wohin? (Akkusativ) · предмети в дома · упътване" },
+  { id: 23, date: "10.12.2026", title: "Как живеят германците · womit? wonach? worauf? · Kapitel 7 (Teil A и B)" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -2945,6 +2946,47 @@ V("grillen", "пека на скара", ["grille", "grillst", "grillt", "grille
 V("reinigen", "почиствам", ["reinige", "reinigst", "reinigt", "reinigen", "reinigt", "reinigen"], "= sauber machen · hat gereinigt");
 N("die", "Sicherheit", null, "безопасност, сигурност", "-heit → die");
 N("die", "Sauberkeit", null, "чистота", "-keit → die");
+
+
+L(23); T("Wie wohnen die Deutschen? (Teil B)");
+N("die", "Situation", "Situationen", "ситуация", "-ion → die");
+N("die", "Zahl", "Zahlen", "число", "");
+W("adv", "allein", "сам", "= alleine · allein lebend = живеещ сам");
+W("adv", "zusammen", "заедно", "Wir wohnen zusammen.");
+N("der", "Haushalt", "Haushalte", "домакинство", "");
+N("der", "Einpersonenhaushalt", "Einpersonenhaushalte", "домакинство от един човек", "ein + die Person + der Haushalt → der");
+N("die", "Person", "Personen", "човек, лице", "");
+N("die", "Großstadt", "Großstädte", "голям град", "a → ä в мн.ч.");
+W("phrase", "das heißt", "тоест, т.е.", "= das bedeutet · съкр. d. h.");
+N("der", "Anteil", "Anteile", "дял", "der Anteil der Singles");
+W("phrase", "leben → lebend", "живея → живеещ (Partizip I)", "allein lebende Menschen = хора, които живеят сами");
+W("phrase", "im Durchschnitt", "средно", "(в бележките „Durschschnitt“) · = in der Regel");
+W("phrase", "im Gegensatz zu + Dat", "за разлика от", "im Gegensatz zu Deutschland");
+N("die", "Hälfte", "Hälften", "половина", "mehr als die Hälfte");
+W("adv", "also", "значи, следователно", "⚠️ не е „също“ (= auch)!");
+W("phrase", "auf dem Land", "на село", "");
+W("adj", "knapp", "почти; малко под; оскъден", "knapp 40 % = почти 40 %");
+N("das", "Eigentum", null, "собственост", "die Eigentumswohnung = собствен апартамент");
+N("die", "Miete", "Mieten", "наем", "");
+N("die", "Mietwohnung", "Mietwohnungen", "апартамент под наем", "");
+V("mieten", "наемам", ["miete", "mietest", "mietet", "mieten", "mietet", "mieten"], "hat gemietet");
+N("der", "Mieter", "Mieter", "наемател", "die Mieter (мн.ч.)");
+W("phrase", "in der Regel", "обикновено", "= normalerweise, im Durchschnitt");
+N("der", "Eigentümer", "Eigentümer", "собственик", "= der Besitzer");
+W("adv", "beispielsweise", "например", "= zum Beispiel");
+V("besitzen", "притежавам", ["besitze", "besitzt", "besitzt", "besitzen", "besitzt", "besitzen"], "besaß · hat besessen");
+N("der", "Besitzer", "Besitzer", "собственик", "besitzen → der Besitzer");
+W("phrase", "Ich stelle mich ans Fenster.", "Заставам до прозореца.", "sich stellen + wohin? → Akk: an das → ans");
+N("der", "Abstellraum", "Abstellräume", "килер, склад", "abstellen (оставям) + der Raum");
+
+T("Въпроси с wo(r) + предлог: womit? wonach? worauf?");
+W("q", "Womit kann man fahren?", "С какво може да се пътува?", "wo + mit → womit (за неща) · Mit dem Bus.");
+W("phrase", "fragen nach + Dat", "питам за", "Er fragt nach dem Weg.");
+W("q", "Wonach fragen Sie?", "За какво питате?", "wo + nach → wonach (без r — nach започва със съгласна)");
+W("phrase", "sich vorbereiten auf + Akk", "подготвям се за", "Ich bereite mich auf die Prüfung vor.");
+V("sich vorbereiten", "подготвям се", ["bereite mich vor", "bereitest dich vor", "bereitet sich vor", "bereiten uns vor", "bereitet euch vor", "bereiten sich vor"], "разделим + sich · auf + Akk");
+W("q", "Worauf bereiten Sie sich vor?", "За какво се подготвяте?", "wo + r + auf → worauf (r, защото auf започва с гласна)");
+W("q", "Mit wem fährst du?", "С кого пътуваш?", "за хора: предлог + wem/wen · за неща: wo(r) + предлог");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");

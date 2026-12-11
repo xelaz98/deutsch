@@ -255,5 +255,9 @@ NOTES[22] = { s: "Предлозите с два падежа (<b>Wechselpräpos
   pain: ["В Akkusativ се променя <b>само мъжкият</b> род: der → den. Женският и средният остават: die → die, das → das.", "В Dativ: der/das → <b>dem</b>, die → <b>der</b>, мн.ч. → <b>den</b> + n.", "hängen е и двете: <i>Das Bild hängt</i> (виси, Dativ) · <i>Ich hänge das Bild</i> (закачам, Akkusativ).", "in dem = <b>im</b>, in das = <b>ins</b>, an dem = <b>am</b>, an das = <b>ans</b>."] };
 UNIT_MAP[22] = { g: ["wohnen7", "praep"], ex: ["ws-k7marie", "ws-ww22", "ws-ww22s", "ws-weg22", "ws-k7c2", "ws-k7c4", "ws-k7vp"] };
 G2EX.wohnen7 = ["ws-ww22", "ws-ww22s", "ws-k7marie", "ws-k7c4", "ws-k7c2", "ws-k7vp", "ws-k7c5"];
+NOTES[23] = { s: "Как живеят германците (Teil B): много хора живеят сами (Einpersonenhaushalte), повечето — под наем (Mietwohnung), не в собствено жилище (Eigentum). И нова граматика: <b>въпроси с предлог</b> — Womit? Wonach? Worauf? / Mit wem? Auf wen?", rule: "За <b>нещо</b> → <b>wo(r) + предлог</b>: Womit fährst du? Worauf wartest du? За <b>човек</b> → <b>предлог + wen/wem</b>: Mit wem fährst du? Auf wen wartest du?",
+  pain: ["r се слага само пред гласна: wo<b>r</b>auf, wo<b>r</b>an, wo<b>r</b>über — но womit, wonach, wofür.", "<b>also</b> = значи, следователно — НЕ „също“ (това е auch).", "Ich stelle mich <b>ans</b> Fenster (wohin? → Akk, an das = ans).", "im Durchschnitt = in der Regel; der Eigentümer = der Besitzer."] };
+UNIT_MAP[23] = { g: ["wofragen", "wohnen7", "modal"], ex: ["ws-wofrage", "ws-k7a21", "ws-k7a9", "ws-k7a11", "ws-k7a14", "ws-k7a31", "ws-k7b4", "ws-ww22"] };
+G2EX.wofragen = ["ws-wofrage"];
 // накрая: всички листове вече са упражнения → обнови пътя
 UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });
