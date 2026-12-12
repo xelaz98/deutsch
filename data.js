@@ -28,6 +28,7 @@ const LESSONS = [
   { id: 21, date: "05.12.2026", title: "Wohnen: обява, стаите, мебелите, stellen/stehen · legen/liegen, видове къщи (Kapitel 7)" },
   { id: 22, date: "08.12.2026", title: "Wechselpräpositionen: wo? (Dativ) / wohin? (Akkusativ) · предмети в дома · упътване" },
   { id: 23, date: "10.12.2026", title: "Как живеят германците · womit? wonach? worauf? · Kapitel 7 (Teil A и B)" },
+  { id: 24, date: "12.12.2026", title: "Празници и подаръци · werden, gratulieren zu, schenken wem? was? · Kapitel 7 D + Kapitel 8 A" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -2987,6 +2988,91 @@ W("phrase", "sich vorbereiten auf + Akk", "подготвям се за", "Ich b
 V("sich vorbereiten", "подготвям се", ["bereite mich vor", "bereitest dich vor", "bereitet sich vor", "bereiten uns vor", "bereitet euch vor", "bereiten sich vor"], "разделим + sich · auf + Akk");
 W("q", "Worauf bereiten Sie sich vor?", "За какво се подготвяте?", "wo + r + auf → worauf (r, защото auf започва с гласна)");
 W("q", "Mit wem fährst du?", "С кого пътуваш?", "за хора: предлог + wem/wen · за неща: wo(r) + предлог");
+
+L(24); T("Kapitel 7 Teil D · Kapitel 8: Feste und Feiern (Teil A)");
+W("phrase", "so kalt wie gestern", "толкова студено, колкото вчера", "so + прилагателно + wie = еднакво");
+W("phrase", "Heute ist es wärmer als gestern.", "Днес е по-топло от вчера.", "Komparativ + als = различно");
+W("adj", "berühmt", "известен", "ein berühmter Schauspieler");
+N("die", "Sonnenblume", "Sonnenblumen", "слънчоглед", "die Sonne + die Blume");
+V("verdienen", "печеля, заслужавам", ["verdiene", "verdienst", "verdient", "verdienen", "verdient", "verdienen"], "Geld verdienen · hat verdient");
+W("phrase", "Das hast du redlich verdient.", "Наистина си го заслужи.", "redlich = честно, напълно");
+W("phrase", "ans Meer fahren", "отивам на море", "an das Meer = ans Meer (wohin? → Akk)");
+N("die", "Berge", "", "планината (мн.ч.)", "der Berg, die Berge");
+W("phrase", "in die Berge fahren", "отивам на планина", "wohin? → in die (Akk мн.ч.) · in den Bergen = в планината (wo?)");
+W("phrase", "die linke Seite", "лявата страна", "auf der linken Seite = отляво");
+W("phrase", "die rechte Seite", "дясната страна", "auf der rechten Seite = отдясно");
+W("phrase", "letztes Jahr", "миналата година", "= im letzten Jahr · nächstes Jahr = догодина");
+N("das", "Benzin", "", "бензин", "");
+W("adj", "früh – früher", "рано – по-рано", "früher = по-рано, едно време");
+N("der", "Flur", "Flure", "коридор", "");
+N("der", "Bus", "Busse", "автобус", "мн.ч. с двойно s");
+N("die", "Ausnahme", "Ausnahmen", "изключение", "mit Ausnahme von = с изключение на");
+W("adj", "sauber", "чист", "≠ schmutzig");
+W("adj", "schmutzig", "мръсен", "≠ sauber");
+W("phrase", "Sprich bitte lauter!", "Говори по-високо, моля!", "Imperativ (du) от sprechen: e → i");
+W("adj", "fern – die Ferne", "далечен – далечината", "in der Ferne = в далечината");
+N("die", "Einbauküche", "Einbauküchen", "вградена кухня", "einbauen + die Küche");
+N("der", "Innenhof", "Innenhöfe", "вътрешен двор", "o → ö в мн.ч.");
+V("abschließen", "заключвам", ["schließe ab", "schließt ab", "schließt ab", "schließen ab", "schließt ab", "schließen ab"], "schloss ab – hat abgeschlossen · die Haustür abschließen");
+V("ausgehen", "излизам (вечер)", ["gehe aus", "gehst aus", "geht aus", "gehen aus", "geht aus", "gehen aus"], "ging aus – ist ausgegangen");
+N("das", "Schwimmbad", "Schwimmbäder", "басейн", "a → ä в мн.ч.");
+N("das", "Hallenbad", "Hallenbäder", "закрит басейн", "die Halle + das Bad");
+V("feiern", "празнувам", ["feiere", "feierst", "feiert", "feiern", "feiert", "feiern"], "feierte – hat gefeiert");
+N("die", "Feier", "Feiern", "празненство, тържество", "die Geburtstagsfeier");
+N("das", "Fest", "Feste", "празник, фест", "");
+V("grillen", "пека на скара", ["grille", "grillst", "grillt", "grillen", "grillt", "grillen"], "grillte – hat gegrillt");
+V("reinigen", "почиствам", ["reinige", "reinigst", "reinigt", "reinigen", "reinigt", "reinigen"], "das Treppenhaus reinigen");
+N("das", "Reinigungsmittel", "Reinigungsmittel", "почистващ препарат", "мн.ч. = ед.ч. (-el)");
+V("warten", "чакам", ["warte", "wartest", "wartet", "warten", "wartet", "warten"], "wartete – hat gewartet · основа на -t → du wartest");
+W("phrase", "warten auf + Akk", "чакам някого/нещо", "Ich warte auf den Bus. · Worauf wartest du?");
+V("zubereiten", "приготвям", ["bereite zu", "bereitest zu", "bereitet zu", "bereiten zu", "bereitet zu", "bereiten zu"], "ein Menü zubereiten · hat zubereitet");
+N("die", "Anzeige", "Anzeigen", "обява", "die Wohnungsanzeige");
+W("adj", "mündlich", "устно", "≠ schriftlich (писмено)");
+W("phrase", "fragen nach + Dat", "питам за", "Er fragt nach dem Weg. · Wonach fragst du?");
+N("die", "Begegnung", "Begegnungen", "среща", "-ung → die · Begegnungen = името на учебника");
+N("das", "Ereignis", "Ereignisse", "събитие", "-nis → мн.ч. -nisse");
+V("annehmen", "приемам", ["nehme an", "nimmst an", "nimmt an", "nehmen an", "nehmt an", "nehmen an"], "eine Einladung annehmen · nahm an – hat angenommen");
+N("die", "Einladung", "Einladungen", "покана", "-ung → die");
+V("absagen", "отказвам, отменям", ["sage ab", "sagst ab", "sagt ab", "sagen ab", "sagt ab", "sagen ab"], "eine Einladung absagen · ≠ annehmen");
+N("der", "Körperteil", "Körperteile", "част от тялото", "der Körper + der Teil");
+N("der", "Ratschlag", "Ratschläge", "съвет", "a → ä в мн.ч.");
+V("erhalten", "получавам", ["erhalte", "erhältst", "erhält", "erhalten", "erhaltet", "erhalten"], "= bekommen · hat erhalten");
+W("phrase", "auf dem Programm stehen", "в програмата е", "Was steht heute auf dem Programm?");
+N("der", "Anlass", "Anlässe", "повод", "zum Anlass = по повод");
+W("phrase", "eine Prüfung bestehen", "издържам изпит", "hat bestanden · die bestandene Prüfung");
+W("adv", "endlich", "най-сетне", "Endlich Wochenende!");
+N("der", "Führerschein", "Führerscheine", "шофьорска книжка", "den Führerschein machen");
+N("das", "Krankenhaus", "Krankenhäuser", "болница", "krank + das Haus");
+N("der", "Krankenwagen", "Krankenwagen", "линейка", "мн.ч. = ед.ч.");
+V("heiraten", "женя се, омъжвам се", ["heirate", "heiratest", "heiratet", "heiraten", "heiratet", "heiraten"], "hat geheiratet · Wir heiraten im Mai.");
+V("umziehen", "местя се (жилище)", ["ziehe um", "ziehst um", "zieht um", "ziehen um", "zieht um", "ziehen um"], "zog um – ist umgezogen");
+N("der", "Geburtstag", "Geburtstage", "рожден ден", "zum Geburtstag = за рождения ден");
+W("phrase", "Alles Gute!", "Всичко хубаво!", "Alles Gute zum Geburtstag!");
+N("die", "Hochzeit", "Hochzeiten", "сватба", "zur Hochzeit");
+N("der", "Abschied", "Abschiede", "сбогуване, раздяла", "zum Abschied");
+V("werden", "ставам; ще (Futur I)", ["werde", "wirst", "wird", "werden", "werdet", "werden"], "Неправилен: du wirst, er wird · wurde – ist geworden");
+W("phrase", "Er wird schon 70 Jahre alt.", "Той навършва вече 70 години.", "werden = ставам → навършвам");
+W("phrase", "Du wirst hoffentlich später kommen.", "Надявам се, че ще дойдеш по-късно.", "Futur I = werden + инфинитив накрая");
+W("phrase", "gratulieren zu + Dat", "честитя, поздравявам за", "Ich gratuliere dir zum Geburtstag / zur Hochzeit.");
+N("die", "Beförderung", "Beförderungen", "повишение (в работата)", "-ung → die");
+W("phrase", "Alles Gute zur Beförderung!", "Честито повишение!", "zu + der = zur");
+W("phrase", "wünschen – wem? was?", "пожелавам – на кого? какво?", "wem = Dativ, was = Akkusativ");
+W("phrase", "Ich wünsche dir viel Glück.", "Пожелавам ти много късмет.", "dir = Dativ (на кого)");
+W("phrase", "schenken – wem? was?", "подарявам – на кого? какво?", "wem = Dativ, was = Akkusativ");
+W("phrase", "Ich schenke meiner Tochter ein Buch.", "Подарявам на дъщеря си книга.", "meiner Tochter = Dativ, ein Buch = Akkusativ");
+W("adv", "ewig", "вечно", "Das dauert ja ewig!");
+N("die", "Nerven", "", "нервите (мн.ч.)", "Du gehst mir auf die Nerven! = Лазиш ми по нервите!");
+W("phrase", "Viel Erfolg!", "Успех!", "");
+N("der", "Erfolg", "Erfolge", "успех", "");
+N("der", "Blumenstrauß", "Blumensträuße", "букет цветя", "au → äu в мн.ч.");
+N("der", "Korb", "Körbe", "кошница", "o → ö в мн.ч.");
+W("phrase", "eine Tafel Schokolade", "блокче шоколад", "die Tafel = плоча, блокче");
+N("der", "Champagner", "", "шампанско", "(в списъка „Schampagner“) · пише се с Ch");
+N("der", "Schnaps", "Schnäpse", "ракия, шнапс", "");
+V("schenken", "подарявам", ["schenke", "schenkst", "schenkt", "schenken", "schenkt", "schenken"], "wem? (Dat) was? (Akk) · hat geschenkt");
+V("baden", "къпя се (във вана)", ["bade", "badest", "badet", "baden", "badet", "baden"], "основа на -d → du badest · hat gebadet");
+V("diskutieren", "обсъждам, дискутирам", ["diskutiere", "diskutierst", "diskutiert", "diskutieren", "diskutiert", "diskutieren"], "-ieren → hat diskutiert (без ge-)");
+V("respektieren", "уважавам, спазвам", ["respektiere", "respektierst", "respektiert", "respektieren", "respektiert", "respektieren"], "die Mittagsruhe respektieren · hat respektiert");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");

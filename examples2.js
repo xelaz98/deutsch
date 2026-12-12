@@ -2176,3 +2176,38 @@ addEx({
 });
 Object.assign(LEX, { schwierig: "труден", millionen: "милиона", singles: "самотни хора", prozent: "процента", verkauft: "продава", des: "на (Genitiv)", autos: "колата (Genitiv)", wg: "общо жилище (Wohngemeinschaft)", möglichkeiten: "възможности", prüfung: "изпит", bereite: "подготвям (vorbereiten)", bereitest: "подготвяш", worauf: "за какво (wo + r + auf)", wonach: "за какво (wo + nach)", womit: "с какво", wem: "кого/на кого (Dativ)", dieser: "тази", fahrräder: "колела", lebend: "живеещ", lebende: "живеещи", heißt: "значи (das heißt)", gegensatz: "противоположност (im Gegensatz zu)", durchschnitt: "средно (im Durchschnitt)", regel: "правило (in der Regel)", fenster: "прозорец" });
 Object.assign(LEX, { großstädten: "големите градове (Dativ мн.ч.)", vorbereiten: "подготвям се" });
+addEx({
+  "Sonnenblume": [["Die Sonnenblume ist gelb und groß.", "Слънчогледът е жълт и голям."], ["Ich schenke dir Sonnenblumen.", "Подарявам ти слънчогледи."]],
+  "Berge": [["Im Sommer fahren wir in die Berge.", "През лятото отиваме на планина."], ["In den Bergen ist es kühler.", "В планината е по-хладно."]],
+  "früh – früher": [["Ich stehe früh auf.", "Ставам рано."], ["Früher habe ich in Sofia gewohnt.", "По-рано живеех в София."]],
+  "Ausnahme": [["Das ist eine Ausnahme.", "Това е изключение."], ["Keine Regel ohne Ausnahme.", "Няма правило без изключение."]],
+  "fern – die Ferne": [["Das Meer ist nicht fern.", "Морето не е далеч."], ["In der Ferne sieht man die Berge.", "В далечината се виждат планините."]],
+  "Einbauküche": [["Die Wohnung hat eine Einbauküche.", "Апартаментът има вградена кухня."], ["Die Einbauküche ist neu.", "Вградената кухня е нова."]],
+  "Innenhof": [["Die Kinder spielen im Innenhof.", "Децата играят във вътрешния двор."], ["Das Schlafzimmer liegt zum Innenhof.", "Спалнята гледа към вътрешния двор."]],
+  "Hallenbad": [["Im Winter schwimme ich im Hallenbad.", "През зимата плувам в закрития басейн."], ["Das Hallenbad ist am Montag geschlossen.", "Закритият басейн е затворен в понеделник."]],
+  "Feier": [["Die Feier beginnt um acht Uhr.", "Тържеството започва в осем часа."], ["Kommst du zu meiner Geburtstagsfeier?", "Ще дойдеш ли на рождения ми ден?"]],
+  "Fest": [["Wir feiern ein großes Fest.", "Празнуваме голям празник."], ["Weihnachten ist ein Fest für die Familie.", "Коледа е семеен празник."]],
+  "Reinigungsmittel": [["Das Reinigungsmittel steht im Bad.", "Почистващият препарат е в банята."], ["Ich brauche ein Reinigungsmittel für die Küche.", "Трябва ми препарат за кухнята."]],
+  "mündlich": [["Die Prüfung ist mündlich.", "Изпитът е устен."], ["Antworten Sie mündlich.", "Отговорете устно."]],
+  "Begegnung": [["Das war eine schöne Begegnung.", "Това беше хубава среща."], ["Ich erinnere mich an unsere erste Begegnung.", "Спомням си първата ни среща."]],
+  "Ereignis": [["Die Hochzeit ist ein großes Ereignis.", "Сватбата е голямо събитие."], ["Welche Ereignisse feiert man in Deutschland?", "Какви събития се празнуват в Германия?"]],
+  "annehmen": [["Ich nehme die Einladung gern an.", "С удоволствие приемам поканата."], ["Nimmst du das Angebot an?", "Приемаш ли предложението?"]],
+  "Einladung": [["Danke für die Einladung!", "Благодаря за поканата!"], ["Ich habe eine Einladung zur Hochzeit bekommen.", "Получих покана за сватба."]],
+  "Körperteil": [["Der Kopf ist ein Körperteil.", "Главата е част от тялото."], ["Wie heißen die Körperteile auf Deutsch?", "Как се казват частите на тялото на немски?"]],
+  "Anlass": [["Zu welchem Anlass feiert ihr?", "По какъв повод празнувате?"], ["Ein Geburtstag ist ein schöner Anlass.", "Рожденият ден е хубав повод."]],
+  "endlich": [["Endlich ist Wochenende!", "Най-сетне е уикенд!"], ["Du bist endlich da!", "Най-сетне си тук!"]],
+  "Krankenhaus": [["Meine Oma liegt im Krankenhaus.", "Баба ми е в болница."], ["Das Krankenhaus ist in der Nähe.", "Болницата е наблизо."]],
+  "Krankenwagen": [["Rufen Sie einen Krankenwagen!", "Извикайте линейка!"], ["Der Krankenwagen kommt schnell.", "Линейката идва бързо."]],
+  "Geburtstag": [["Herzlichen Glückwunsch zum Geburtstag!", "Честит рожден ден!"], ["Wann hast du Geburtstag?", "Кога ти е рожденият ден?"]],
+  "Hochzeit": [["Die Hochzeit ist im Mai.", "Сватбата е през май."], ["Ich gratuliere euch zur Hochzeit!", "Честита сватба!"]],
+  "Abschied": [["Zum Abschied schenke ich ihr Blumen.", "За раздяла ѝ подарявам цветя."], ["Der Abschied ist schwer.", "Раздялата е трудна."]],
+  "Beförderung": [["Herzlichen Glückwunsch zur Beförderung!", "Честито повишение!"], ["Er hat eine Beförderung bekommen.", "Той получи повишение."]],
+  "ewig": [["Das dauert ja ewig!", "Това трае цяла вечност!"], ["Ich warte schon ewig auf dich.", "Чакам те от цяла вечност."]],
+  "Nerven": [["Du gehst mir auf die Nerven!", "Лазиш ми по нервите!"], ["Ich habe keine Nerven mehr.", "Нямам повече нерви."]],
+  "Erfolg": [["Viel Erfolg bei der Prüfung!", "Успех на изпита!"], ["Der Film ist ein großer Erfolg.", "Филмът е голям успех."]],
+  "Blumenstrauß": [["Ich kaufe einen Blumenstrauß.", "Купувам букет цветя."], ["Sie bekommt einen Blumenstrauß zum Geburtstag.", "Тя получава букет за рождения си ден."]],
+  "Korb": [["Im Korb sind Äpfel.", "В кошницата има ябълки."], ["Ich schenke ihm einen Korb mit Obst.", "Подарявам му кошница с плодове."]],
+  "Schnaps": [["Der Opa trinkt gern Schnaps.", "Дядото обича да пие ракия."], ["Ich kaufe ihm eine Flasche Schnaps.", "Купувам му бутилка ракия."]],
+});
+Object.assign(LEX, { wärmer: "по-топло", schenke: "подарявам", redlich: "честно, напълно", kühler: "по-хладно", linke: "лявата", seite: "страна", rechte: "дясната", lauter: "по-силно", ferne: "далечината", geburtstagsfeier: "рожден ден (празненството)", erinnere: "спомням си", kopf: "глава" });
+Object.assign(LEX, { schöner: "хубав", bestehen: "издържам (изпит)", schenken: "подарявам", opa: "дядо" });
