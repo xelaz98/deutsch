@@ -229,7 +229,7 @@ function renderTabellen() {
       <input class="search" id="tq" placeholder="Търси в таблиците (напр. Dativ, weil, halb, -ung)…" value="${esc(tabQ)}">
       <div class="tbjump">${list.map((x) => `<a href="#tb-${x.id}" data-jump="${x.id}">${esc(x.t.split(/[:(]/)[0])}</a>`).join("")}</div>
       ${list.map((x) => `<section class="tbcard" id="tb-${x.id}"><div class="tbh"><h2>${esc(x.t)}</h2><span class="lvl ${x.lvl}">${x.lvl}</span></div>
-        ${x.why ? `<p class="tbwhy">${x.why}</p>` : ""}<div class="tbscroll">${x.html}</div>${x.tip ? `<p class="tbtip">💡 ${x.tip}</p>` : ""}</section>`).join("") || `<p class="muted">Нищо не намерих.</p>`}
+        ${x.why ? `<p class="tbwhy">${x.why}</p>` : ""}${x.act ? (typeof x.act === "function" ? x.act() : x.act) : ""}<div class="tbscroll">${x.html}</div>${x.tip ? `<p class="tbtip">💡 ${x.tip}</p>` : ""}</section>`).join("") || `<p class="muted">Нищо не намерих.</p>`}
       <p class="muted tbleg"><b class="m-end">зелено</b> окончание · <b class="m-ge">синьо</b> ge-/-te- · <b class="m-pre">лилаво</b> представка · <b class="m-vow">жълто</b> сменена гласна · цъкни немска клетка, за да я чуеш</p>
     </main></div>`;
   const q = $("#tq"); q.oninput = () => { tabQ = q.value; const p = q.selectionStart; renderTabellen(); const n = $("#tq"); n.focus(); n.setSelectionRange(p, p); };
@@ -237,6 +237,7 @@ function renderTabellen() {
     const c = e.target.closest("[data-cat]"); if (c) { tabCat = c.dataset.cat; tabQ = ""; LSset("tabCat", tabCat); renderTabellen(); window.scrollTo(0, 0); return; }
     const l = e.target.closest("[data-lvl]"); if (l) { tabLvl = l.dataset.lvl; renderTabellen(); return; }
     const j = e.target.closest("[data-jump]"); if (j) { e.preventDefault(); document.getElementById("tb-" + j.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const ir = e.target.closest("[data-irr]"); if (ir) { irrOpen(ir.dataset.irr); return; }
     const td = e.target.closest(".tbx td:not(.rh)"); if (td) { const t = td.textContent.replace(/\([^)]*\)/g, "").replace(/[Ѐ-ӿ]+[^·,]*/g, "").replace(/[→=·]/g, ",").trim(); if (/[a-zäöüß]{2}/i.test(t)) speak(t); }
   };
 }
@@ -256,7 +257,7 @@ const IRR127 = [];
  ["A–B–C · i – a – o", "beginnen|begann|hat begonnen|започвам;gewinnen|gewann|hat gewonnen|печеля (награда);rinnen|rann|ist geronnen|тека;schwimmen|schwamm|ist geschwommen|плувам;sinnen|sann|hat gesonnen|размишлявам;spinnen|spann|hat gesponnen|преда, говоря глупости"],
  ["A–B–C · e – a – o", "befehlen|befahl|hat befohlen|заповядвам;bergen|barg|hat geborgen|спасявам, крия;bersten|barst|ist geborsten|пуквам се;bewegen|bewog|hat bewogen|подтиквам (bewegen = движа е правилен);brechen|brach|ist/hat gebrochen|чупя;empfehlen|empfahl|hat empfohlen|препоръчвам;erschrecken|erschrak|ist erschrocken|уплашвам се;gelten|galt|hat gegolten|важа;helfen|half|hat geholfen|помагам;nehmen|nahm|hat genommen|вземам;schelten|schalt|hat gescholten|карам се на;sprechen|sprach|hat gesprochen|говоря;stechen|stach|hat gestochen|убождам;stehlen|stahl|hat gestohlen|крада;sterben|starb|ist gestorben|умирам"]].forEach(([g, s]) => s.split(";").forEach((r) => IRR127.push([g, ...r.split("|")])));
 const irrGroups = [...new Set(IRR127.map((r) => r[0]))];
-TABLES.push({ cat: "vergangen", id: "irr127", lvl: "A1", t: `${IRR127.length} неправилни глагола (листа от курса)`, why: "За наизустяване: инфинитив – Präteritum – Perfekt. Учи ги по групи — в една група гласната се сменя по един и същи начин (A–B–A: fahren – fuhr – gefahren; A–B–B: bleiben – blieb – geblieben; A–B–C: singen – sang – gesungen).",
+TABLES.push({ cat: "vergangen", id: "irr127", lvl: "A1", t: `${IRR127.length} неправилни глагола (листа от курса)`, act: () => irrBar(), why: "За наизустяване: инфинитив – Präteritum – Perfekt. Учи ги по групи — в една група гласната се сменя по един и същи начин (A–B–A: fahren – fuhr – gefahren; A–B–B: bleiben – blieb – geblieben; A–B–C: singen – sang – gesungen).",
   html: irrGroups.map((g) => `<h4>${g}</h4>` + tb(["Infinitiv", "Präteritum", "Perfekt", "превод"], IRR127.filter((r) => r[0] === g).map((r) => r.slice(1)))).join(""),
   tip: "ist = движение/промяна на състоянието (gehen, fallen, sterben, bleiben). ist/hat: ist без допълнение (Ich bin nach Rom geflogen), hat с допълнение (Ich habe das Flugzeug geflogen). Поправки спрямо листа: genesen = оздравявам, nehmen = вземам, schwingen → hat, bewegen = движа е правилен (bewegte – bewegt)." });
 const irrWhy = (r) => `<b>${r[1]}</b> – ${r[2]} – ${r[3]} (${r[4]}) · група <b>${r[0]}</b>${/ist/.test(r[3]) ? " · <b>ist</b>: движение/промяна" : ""}.`;
@@ -278,3 +279,89 @@ TABLES.push({ cat: "praep", id: "ort", lvl: "A1", t: "Къде е? auf, unter, n
 const ORTALL = [...ORT, ...ORTADV];
 WS.push({ id: "ort", src: "∞", lesson: 23, topic: "wohnen7", title: "Къде е? Значение: върху, под, до, близо до, горе…", instr: "Напиши немския предлог/израз за значението.", ex: ["под", "unter"],
   gen: () => shuffle(ORTALL).slice(0, 10).map(([de, bg, ex]) => { const ans = de.replace(/ \+ Dat$/, "").split(" / ")[0]; return [bg, ans, de.includes(" / ") ? de.split(" / ").slice(1).map((x) => x.replace(/ \+ Dat$/, "")) : [], `<b>${de}</b> = ${bg}. Пример: <i>${ex}</i>`]; }) });
+
+// ───────── Тренажор за 127-те глагола: карти + тест (3 форми + значение) ─────────
+// прогрес: dl:irr127 = { инфинитив: брой верни поредни (≥2 = знам) }
+const irrProg = () => LSget("irr127", {});
+const irrKnown = (r, p = irrProg()) => (p[r[1]] || 0) >= 2;
+let irrGrp = "all";
+function irrBar() { const p = irrProg(), n = IRR127.filter((r) => irrKnown(r, p)).length, pc = Math.round((100 * n) / IRR127.length);
+  return `<div class="irrbar"><div class="irrprog"><div style="width:${pc}%"></div></div><span>Знаеш <b>${n}</b> от ${IRR127.length}</span>
+    <button class="btn" data-irr="cards">🃏 Учи с карти</button><button class="btn primary" data-irr="test">✍️ Тествай се</button></div>`; }
+const irrNorm = (s) => String(s).toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-zа-яёäöüß ]/gi, " ").replace(/\s+/g, " ").trim();
+function irrBgOk(given, bg) { const g = irrNorm(given); if (!g) return false; const ms = bg.split(/[,;/]/).map(irrNorm).filter(Boolean);
+  if (ms.some((m) => m === g || g.includes(m) || (m.length > 3 && m.includes(g) && g.length > 3))) return true;
+  const gw = g.split(" ").filter((w) => w.length > 3), mw = ms.join(" ").split(" ").filter((w) => w.length > 3 && !["като", "за", "със"].includes(w));
+  return gw.some((w) => mw.some((m) => m.slice(0, 4) === w.slice(0, 4))); }
+function irrPool(onlyNew) { const p = irrProg(); let L = IRR127.filter((r) => irrGrp === "all" || r[0].startsWith(irrGrp)); if (onlyNew) { const u = L.filter((r) => !irrKnown(r, p)); if (u.length) L = u; } return shuffle(L.slice()); }
+function irrSet(r, ok) { const p = irrProg(); p[r[1]] = ok ? Math.min((p[r[1]] || 0) + 1, 5) : 0; LSset("irr127", p); }
+const irrForms = (r) => `${r[1]} – ${r[2]} – ${r[3]}`;
+function irrOpen(mode) {
+  let ov = document.getElementById("irrov"); if (!ov) { ov = document.createElement("div"); ov.id = "irrov"; document.body.appendChild(ov); }
+  ov.className = "irrov"; document.body.style.overflow = "hidden";
+  const close = () => { ov.remove(); document.body.style.overflow = ""; document.onkeydown = null; if (S.tab === "tabellen") { const y = scrollY; renderTabellen(); scrollTo(0, y); } };
+  const head = (t) => `<div class="irrhead"><b>${t}</b><select id="irrg">${[["all", "Всички 127"], ["A–B–A", "A–B–A (fahren – fuhr – gefahren)"], ["A–B–B", "A–B–B (bleiben – blieb – geblieben)"], ["A–B–C", "A–B–C (singen – sang – gesungen)"]].map(([v, l]) => `<option value="${v}" ${irrGrp === v ? "selected" : ""}>${l}</option>`).join("")}</select><button class="irrx" id="irrclose">✕</button></div>`;
+  const wire = (restart) => { ov.querySelector("#irrclose").onclick = close; ov.querySelector("#irrg").onchange = (e) => { irrGrp = e.target.value; restart(); }; };
+  if (mode === "cards") {
+    let q = irrPool(true), i = 0, flip = false, rev = false, done = 0;
+    const draw = () => { const r = q[i]; if (!r) { ov.innerHTML = `<div class="irrbox">${head("🃏 Карти")}<div class="irrend"><div class="big">🎉</div><p>Мина всички карти (${done}).</p><button class="btn primary" id="irragain">Още веднъж</button> <button class="btn" id="irrt">✍️ Сега се тествай</button></div></div>`; wire(start); ov.querySelector("#irragain").onclick = start; ov.querySelector("#irrt").onclick = () => irrOpen("test"); return; }
+      const p = irrProg()[r[1]] || 0;
+      ov.innerHTML = `<div class="irrbox">${head("🃏 Карти")}<div class="irrmeta">${i + 1} / ${q.length} · <label><input type="checkbox" id="irrrev" ${rev ? "checked" : ""}> започвай от българския</label></div>
+        <div class="irrcard ${flip ? "flip" : ""}" id="irrcard"><div class="grp">${r[0]}</div>
+        ${flip ? `<div class="f3">${r[1]} <i>–</i> ${r[2]} <i>–</i> ${r[3]}</div><div class="bgm">${esc(r[4])}</div><button class="btn" id="irrsay">🔊 Чуй</button>` : `<div class="q">${rev ? esc(r[4]) : r[1]}</div><div class="hint">${rev ? "Кажи си на ум: инфинитив – Präteritum – Perfekt" : "Кажи си: Präteritum, Perfekt и какво значи"}</div><div class="tap">цъкни, за да обърнеш (интервал)</div>`}
+        ${p >= 2 ? `<div class="known">✓ знаеш го</div>` : ""}</div>
+        ${flip ? `<div class="irrbtns"><button class="btn bad" id="irrno">✗ Не го знаех</button><button class="btn ok" id="irryes">✓ Знаех го</button></div>` : ""}</div>`;
+      wire(start); ov.querySelector("#irrrev").onchange = (e) => { rev = e.target.checked; draw(); };
+      ov.querySelector("#irrcard").onclick = (e) => { if (e.target.id === "irrsay") return; if (!flip) { flip = true; draw(); speak(irrForms(r).replace(/ist\/hat/, "hat")); } };
+      if (flip) { ov.querySelector("#irrsay").onclick = () => speak(irrForms(r).replace(/ist\/hat/, "hat"));
+        ov.querySelector("#irryes").onclick = () => ans(true); ov.querySelector("#irrno").onclick = () => ans(false); } };
+    const ans = (ok) => { const r = q[i]; irrSet(r, ok); if (!ok) q.splice(Math.min(i + 4, q.length), 0, r); else done++; i++; flip = false; draw(); };
+    const start = () => { q = irrPool(true); i = 0; flip = false; done = 0; draw(); };
+    document.onkeydown = (e) => { if (e.key === "Escape") close(); else if (e.key === " " && !flip && q[i]) { e.preventDefault(); flip = true; draw(); speak(irrForms(q[i]).replace(/ist\/hat/, "hat")); } else if (flip && (e.key === "1" || e.key === "ArrowLeft")) ans(false); else if (flip && (e.key === "2" || e.key === "ArrowRight")) ans(true); };
+    draw(); return;
+  }
+  // ТЕСТ: всичко трябва да е вярно — Präteritum, Perfekt (hat/ist + Partizip), значение (или инфинитив)
+  let n = 10, q = [], i = 0, score = 0, wrong = [], checked = null;
+  const setup = () => { document.onkeydown = (e) => { if (e.key === "Escape") close(); };
+    const p = irrProg(), all = IRR127.filter((r) => irrGrp === "all" || r[0].startsWith(irrGrp)), kn = all.filter((r) => irrKnown(r, p)).length;
+    ov.innerHTML = `<div class="irrbox">${head("✍️ Тест")}<div class="irrend"><p>Във всеки въпрос пишеш <b>Präteritum</b>, <b>Perfekt</b> (hat/ist + Partizip II) и <b>значението на български</b>. Понякога ти давам българското — тогава пишеш и инфинитива.</p>
+      <p>Знаеш <b>${kn}</b> от ${all.length} в тази група (глагол е „научен“ след 2 верни поред).</p>
+      <div class="irrn">${[10, 20, 40, "all"].map((v) => `<button class="btn ${v === n ? "primary" : ""}" data-n="${v}">${v === "all" ? "Всички (" + all.length + ")" : v + " въпроса"}</button>`).join("")}</div>
+      <button class="btn" data-n="new">Само тези, които още не знам</button></div></div>`;
+    wire(setup); ov.querySelectorAll("[data-n]").forEach((b) => (b.onclick = () => { const v = b.dataset.n; q = v === "new" ? irrPool(true) : irrPool(false); if (v !== "all" && v !== "new") q = q.slice(0, +v); begin(); })); };
+  const begin = () => { i = 0; score = 0; wrong = []; q = q.map((r) => [r, Math.random() < 0.3]); draw(); };
+  const draw = () => { if (i >= q.length) return end(); const [r, fromBg] = q[i]; checked = null;
+    ov.innerHTML = `<div class="irrbox">${head("✍️ Тест")}<div class="irrmeta">${i + 1} / ${q.length} · верни ${score}</div>
+      <div class="irrq"><div class="q">${fromBg ? esc(r[4]) : r[1]}</div><div class="hint">${fromBg ? "Какъв е глаголът на немски и трите му форми?" : "Präteritum, Perfekt и значение"}</div></div>
+      <div class="irrform">${fromBg ? `<label>Infinitiv<input id="f-inf" autocomplete="off" autocapitalize="off" spellcheck="false"></label>` : ""}
+      <label>Präteritum (er …)<input id="f-pr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Perfekt (er …) — напр. <i>hat gegessen</i><input id="f-pf" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      ${fromBg ? "" : `<label>Значение на български<input id="f-bg" autocomplete="off"></label>`}</div>
+      <div id="irrres"></div><div class="irrbtns"><button class="btn primary" id="irrgo">Провери (Enter)</button></div></div>`;
+    wire(setup); const ins = [...ov.querySelectorAll(".irrform input")]; ins[0].focus();
+    ins.forEach((el, k) => (el.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); if (checked) next(); else if (k < ins.length - 1 && !el.value.trim()) ins[k + 1].focus(); else if (k < ins.length - 1 && !ins[k + 1].value) ins[k + 1].focus(); else check(); } }));
+    ov.querySelector("#irrgo").onclick = () => (checked ? next() : check()); };
+  const check = () => { const [r, fromBg] = q[i], v = (id) => (ov.querySelector(id)?.value || "").trim();
+    const part = r[3].split(" ")[1], aux = r[3].split(" ")[0].split("/");
+    const pf = v("#f-pf").replace(/^(er|sie|es)\s+/i, ""), pr = v("#f-pr").replace(/^(er|sie|es)\s+/i, "");
+    const res = [];
+    if (fromBg) res.push(["Infinitiv", CK.checkDe(v("#f-inf"), r[1]).ok, r[1]]);
+    res.push(["Präteritum", CK.checkDe(pr, r[2]).ok, r[2]]);
+    res.push(["Perfekt", aux.some((a) => CK.checkDe(pf, `${a} ${part}`).ok), aux.join("/") + " " + part]);
+    if (!fromBg) res.push(["Значение", irrBgOk(v("#f-bg"), r[4]), r[4]]);
+    const ok = res.every((x) => x[1]); checked = { ok, res }; if (ok) score++; else wrong.push(r); irrSet(r, ok);
+    ov.querySelectorAll(".irrform input").forEach((el, k) => { el.classList.add(res[k][1] ? "good" : "badf"); el.readOnly = true; });
+    ov.querySelector("#irrres").innerHTML = `<div class="irrfb ${ok ? "ok" : "no"}">${ok ? "✓ Браво — всичко е вярно!" : "✗ Почти. Ето правилното:"}
+      <div class="f3">${r[1]} – ${r[2]} – ${r[3]}</div><div>${esc(r[4])} · <span class="muted">${r[0]}</span></div>
+      ${ok ? "" : `<ul>${res.filter((x) => !x[1]).map((x) => `<li>${x[0]}: <b>${esc(x[2])}</b></li>`).join("")}</ul>${res.some((x) => x[0] === "Значение" && !x[1]) && res.filter((x) => !x[1]).length === 1 ? `<button class="btn" id="irrown">Значението ми е вярно (друга дума)</button>` : ""}`}</div>`;
+    const own = ov.querySelector("#irrown"); if (own) own.onclick = () => { score++; wrong.pop(); irrSet(r, true); own.outerHTML = "<span class='muted'>✓ зачетено</span>"; };
+    ov.querySelector("#irrgo").textContent = "Напред (Enter)"; ov.querySelector("#irrgo").focus(); speak(`${r[1]}, ${r[2]}, ${aux[0]} ${part}`); };
+  const next = () => { i++; draw(); };
+  const end = () => { const pc = Math.round((100 * score) / q.length);
+    ov.innerHTML = `<div class="irrbox">${head("✍️ Тест")}<div class="irrend"><div class="big">${pc >= 90 ? "🏆" : pc >= 60 ? "👍" : "💪"}</div><p><b>${score} от ${q.length}</b> (${pc}%)</p>
+      ${wrong.length ? `<p>Сгреши тези — повтори ги:</p><table class="g tbx">${wrong.map((r) => `<tr><td>${r[1]} – ${r[2]} – ${r[3]}</td><td>${esc(r[4])}</td></tr>`).join("")}</table><button class="btn primary" id="irrrep">Повтори само грешките</button>` : `<p>Без грешка! 🎉</p>`}
+      <button class="btn" id="irrnew">Нов тест</button> <button class="btn" id="irrcl">Затвори</button></div></div>`;
+    wire(setup); const rp = ov.querySelector("#irrrep"); if (rp) rp.onclick = () => { q = shuffle(wrong.slice()); begin(); };
+    ov.querySelector("#irrnew").onclick = setup; ov.querySelector("#irrcl").onclick = close; };
+  setup();
+}
