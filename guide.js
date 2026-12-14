@@ -263,7 +263,7 @@ UNIT_MAP[23] = { g: ["wofragen", "wohnen7", "modal"], ex: ["ws-wofrage", "ws-k7a
 G2EX.wofragen = ["ws-wofrage"];
 NOTES[24] = { s: "Kapitel 7 приключва (D2 — глаголите: abschließen, ausgehen, reinigen, zubereiten …) и почва Kapitel 8 <b>Feste und Feiern</b>: рождени дни, сватби, подаръци. Учим <b>werden</b> (ставам; Oma wird 80), честитки <b>zum/zur</b> и глаголи с двама: <b>schenken wem? was?</b>", rule: "<b>werden</b>: ich werde, du <b>wirst</b>, er <b>wird</b>. <b>zu + Dativ</b>: der/das → <b>zum</b>, die → <b>zur</b>. <b>schenken</b>: на кого (Dativ: ihm, ihr, ihnen) + какво (Akkusativ: einen, eine, ein).",
   pain: ["du <b>wirst</b>, er <b>wird</b> — не „du werdest“, не „er werdet“.", "Er wird Arzt — <b>без</b> член пред професията.", "Herzlichen Glückwunsch <b>zum</b> Geburtstag (der) · <b>zur</b> Hochzeit (die).", "Ich schenke <b>ihm</b> (на него) <b>einen</b> Korb — първо на кого, после какво.", "Schampagner → правилно <b>Champagner</b>; schloß → днес <b>schloss</b>."] };
-UNIT_MAP[24] = { g: ["werden", "datakk"], ex: ["ws-k8a2", "ws-werden24", "ws-k8a3", "ws-zumzur24", "ws-k8a5", "ws-schenk24", "ws-k8a7", "ws-k8a4", "ws-d2k7"] };
+UNIT_MAP[24] = { g: ["werden", "datakk"], ex: ["ws-irr127all", "ws-irr127p", "ws-irr127pp", "ws-k8a2", "ws-werden24", "ws-k8a3", "ws-zumzur24", "ws-k8a5", "ws-schenk24", "ws-k8a7", "ws-k8a4", "ws-d2k7"] };
 G2EX.werden = ["ws-werden24", "ws-k8a2", "ws-zumzur24", "ws-k8a3"]; G2EX.datakk = ["ws-schenk24", "ws-k8a5", "ws-k8a7", "ws-k8a4"];
 // накрая: всички листове вече са упражнения → обнови пътя
 UNITS.forEach((U) => { U.g = ((UNIT_MAP[U.id] || {}).g || []).filter((id) => GRAMMAR.some((x) => x.id === id)); U.ex = ((UNIT_MAP[U.id] || {}).ex || []).filter(exByK); });
