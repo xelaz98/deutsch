@@ -29,6 +29,7 @@ const LESSONS = [
   { id: 22, date: "08.12.2026", title: "Wechselpräpositionen: wo? (Dativ) / wohin? (Akkusativ) · предмети в дома · упътване" },
   { id: 23, date: "10.12.2026", title: "Как живеят германците · womit? wonach? worauf? · Kapitel 7 (Teil A и B)" },
   { id: 24, date: "12.12.2026", title: "Празници и подаръци · werden, gratulieren zu, schenken wem? was? · Kapitel 7 D + Kapitel 8 A" },
+  { id: 25, date: "17.12.2026", title: "Здраве: тялото, Was tut dir weh? · Präteritum на модалните · Kapitel 8 (A8–A19, C1–C6)" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -3073,6 +3074,76 @@ V("schenken", "подарявам", ["schenke", "schenkst", "schenkt", "schenken
 V("baden", "къпя се (във вана)", ["bade", "badest", "badet", "baden", "badet", "baden"], "основа на -d → du badest · hat gebadet");
 V("diskutieren", "обсъждам, дискутирам", ["diskutiere", "diskutierst", "diskutiert", "diskutieren", "diskutiert", "diskutieren"], "-ieren → hat diskutiert (без ge-)");
 V("respektieren", "уважавам, спазвам", ["respektiere", "respektierst", "respektiert", "respektieren", "respektiert", "respektieren"], "die Mittagsruhe respektieren · hat respektiert");
+
+L(25); T("Kapitel 8: Die Gesundheit · Was tut Ihnen weh? · Präteritum der Modalverben");
+W("phrase", "Ich kaufe meinem Sohn eine Uhr.", "Купувам на сина си часовник.", "Dativ (на кого) преди Akkusativ (какво)");
+W("phrase", "Ich kaufe ihm eine Uhr.", "Купувам му часовник.", "местоимение в Dativ + съществително в Akk");
+W("phrase", "Ich kaufe sie meinem Sohn.", "Купувам го на сина си.", "Akk-местоимение (sie = die Uhr) отива ПРЕДИ Dativ-съществителното");
+W("phrase", "Ich kaufe sie ihm.", "Купувам му го.", "две местоимения: Akkusativ преди Dativ");
+N("der", "Anlass", "Anlässe", "повод", "zu welchem Anlass?");
+W("adj", "schrecklich", "ужасен", "schreckliche Kopfschmerzen");
+N("die", "Schmerzen", "", "болки (мн.ч.)", "der Schmerz, die Schmerzen");
+N("der", "Kopf", "Köpfe", "глава", "o → ö в мн.ч.");
+N("die", "Kopfschmerzen", "", "главоболие (мн.ч.)", "Ich habe Kopfschmerzen.");
+N("der", "Alkohol", "", "алкохол", "keinen Alkohol trinken");
+N("der", "Apfelsaft", "Apfelsäfte", "ябълков сок", "");
+W("phrase", "beim Arzt sein", "при лекар съм", "wo? → bei + Dativ: beim (bei dem) Arzt");
+W("phrase", "Ich gehe zum Arzt.", "Отивам на лекар.", "wohin? при човек → zu + Dativ: zum (zu dem) Arzt");
+N("die", "Krankheit", "Krankheiten", "болест", "-heit → die");
+V("wehtun", "боли", ["tue weh", "tust weh", "tut weh", "tun weh", "tut weh", "tun weh"], "wehtun + Dativ: Mir tut der Kopf weh. · hat wehgetan");
+W("phrase", "Der Kopf tut mir weh.", "Боли ме главата.", "= Mir tut der Kopf weh. · мн.ч.: Mir tun die Füße weh.");
+V("erfahren", "научавам, узнавам", ["erfahre", "erfährst", "erfährt", "erfahren", "erfahrt", "erfahren"], "erfuhr – hat erfahren · Was erfahren wir über Carlo?");
+W("phrase", "Was tut Ihnen weh?", "Какво Ви боли?", "Ihnen = Dativ от Sie");
+N("das", "Haar", "Haare", "коса, косъм", "die Haare = косата");
+N("das", "Ohr", "Ohren", "ухо", "");
+N("der", "Hals", "Hälse", "гърло, врат", "a → ä в мн.ч.");
+N("der", "Ellenbogen", "Ellenbogen", "лакът", "мн.ч. = ед.ч.");
+N("der", "Rücken", "Rücken", "гръб", "мн.ч. = ед.ч.");
+N("das", "Handgelenk", "Handgelenke", "китка", "die Hand + das Gelenk (става)");
+N("der", "Po", "Pos", "дупе", "");
+N("die", "Brust", "Brüste", "гърди", "u → ü в мн.ч.");
+N("der", "Bauch", "Bäuche", "корем", "au → äu в мн.ч.");
+N("der", "Magen", "Mägen", "стомах", "");
+N("das", "Auge", "Augen", "око", "");
+N("die", "Nase", "Nasen", "нос", "");
+N("der", "Zahn", "Zähne", "зъб", "a → ä в мн.ч.");
+N("der", "Mund", "Münder", "уста", "");
+N("die", "Zunge", "Zungen", "език (в устата)", "");
+N("der", "Arm", "Arme", "ръка (от рамото)", "");
+N("die", "Hand", "Hände", "ръка (длан)", "a → ä в мн.ч.");
+N("der", "Finger", "Finger", "пръст (на ръката)", "мн.ч. = ед.ч.");
+N("das", "Bein", "Beine", "крак (цял)", "");
+N("der", "Fuß", "Füße", "стъпало, крак", "u → ü в мн.ч.");
+N("das", "Knie", "Knie", "коляно", "мн.ч. = ед.ч.");
+N("das", "Fußgelenk", "Fußgelenke", "глезен", "der Fuß + das Gelenk");
+N("die", "Zehe", "Zehen", "пръст на крака", "");
+N("der", "Körper", "Körper", "тяло", "мн.ч. = ед.ч.");
+N("der", "Schnupfen", "", "хрема", "(в списъка „Schupfen“) · Ich habe Schnupfen.");
+W("phrase", "Meine Nase läuft.", "Тече ми носът.", "laufen: du läufst, er läuft");
+V("stürzen", "падам (силно)", ["stürze", "stürzt", "stürzt", "stürzen", "stürzt", "stürzen"], "ist gestürzt · Er ist vom Fahrrad gestürzt.");
+N("die", "Halsschmerzen", "", "болки в гърлото (мн.ч.)", "der Hals + die Schmerzen");
+N("der", "Husten", "", "кашлица", "Ich habe Husten.");
+V("husten", "кашлям", ["huste", "hustest", "hustet", "husten", "hustet", "husten"], "основа на -t → du hustest · hat gehustet");
+N("das", "Fieber", "", "температура (треска)", "Ich habe Fieber.");
+N("die", "Grippe", "Grippen", "грип", "");
+W("phrase", "einen Kater haben", "махмурлия съм", "der Kater = котарак, но и махмурлук!");
+V("sich erkälten", "простудявам се", ["erkälte mich", "erkältest dich", "erkältet sich", "erkälten uns", "erkältet euch", "erkälten sich"], "Ich habe mich erkältet.");
+N("die", "Erkältung", "Erkältungen", "настинка", "-ung → die");
+N("die", "Schmerztablette", "Schmerztabletten", "болкоуспокояващо хапче", "der Schmerz + die Tablette");
+V("einnehmen", "приемам (лекарство)", ["nehme ein", "nimmst ein", "nimmt ein", "nehmen ein", "nehmt ein", "nehmen ein"], "eine Tablette einnehmen · nahm ein – hat eingenommen");
+N("die", "Mütze", "Mützen", "шапка (плетена)", "");
+W("phrase", "eine Mütze aufsetzen", "слагам си шапка", "aufsetzen: Ich setze die Mütze auf.");
+N("die", "Beschwerden", "", "оплаквания (здравни, мн.ч.)", "Was haben Sie für Beschwerden?");
+V("versichern", "застраховам", ["versichere", "versicherst", "versichert", "versichern", "versichert", "versichern"], "Wie sind Sie versichert? – Bei der AOK.");
+N("die", "Anweisung", "Anweisungen", "указание, инструкция", "-ung → die");
+V("benachrichtigen", "уведомявам", ["benachrichtige", "benachrichtigst", "benachrichtigt", "benachrichtigen", "benachrichtigt", "benachrichtigen"], "hat benachrichtigt · die Nachricht");
+V("absagen", "отказвам, отменям", ["sage ab", "sagst ab", "sagt ab", "sagen ab", "sagt ab", "sagen ab"], "einen Termin absagen · hat abgesagt");
+W("adj", "mündlich", "устно", "mündlich absagen = по телефона");
+W("adj", "schriftlich", "писмено", "schriftlich absagen = с писмо, имейл");
+V("verzeihen", "прощавам", ["verzeihe", "verzeihst", "verzeiht", "verzeihen", "verzeiht", "verzeihen"], "Verzeih mir! · verzieh – hat verziehen");
+W("phrase", "können – konnte", "мога – можех (Präteritum)", "ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie/Sie konnten · без умлаут!");
+W("phrase", "Paul hat gestern Abend nicht kommen können.", "Паул не можа да дойде снощи.", "Perfekt с модален глагол — по-често: Paul konnte nicht kommen.");
+W("phrase", "müssen – musste", "трябва – трябваше (Präteritum)", "ich musste, du musstest, er musste, wir mussten, ihr musstet, sie/Sie mussten · без умлаут!");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");
