@@ -2315,3 +2315,33 @@ addEx({
 });
 Object.assign(LEX, { durfte: "можеше (dürfen)", sollte: "трябваше (sollen)", schreien: "крещят", schriftsteller: "писател", seinem: "своя (Dat)", niemanden: "никого", lösung: "решение", hörte: "чух", abhören: "изпитвам устно", versuchte: "опитах", eröffnete: "откри", forderte: "поиска", auswendig: "наизуст", traf: "срещна", lobte: "похвали", berichtete: "съобщи", verarbeitete: "обработи", drehte: "засне", spielte: "игра", verlor: "загуби", schied: "отпадна (ausscheiden)", verbringen: "прекарвам", verbrachte: "прекара", wenden: "обръщам", wandte: "обърна", brennen: "горя", brannte: "гореше", bekam: "получи", erwartete: "очакваше", fand: "намери", zeigte: "показа", hoffte: "надяваше се", protestierte: "протестира", signalisieren: "сигнализирам", signalisierte: "сигнализира", sagte: "каза", passieren: "случва се", passierte: "случи се", passiert: "случило се" });
 Object.assign(LEX, { petra: "Петра (име)", chinesisch: "китайски", claudia: "Клаудия (име)", ihrem: "своя (Dat)", franz: "Франц (име)", paris: "Париж", lobten: "похвалиха", französischen: "френския", eu: "ЕС", europäischen: "Европейския", minister: "министър", leipzig: "Лайпциг", forderten: "поискаха", bessere: "по-добри", unbezahlter: "неплатен", gesprächsbereitschaft: "готовност за разговор", nahmen: "взеха (nehmen)", töne: "звуци, тонове", artikel: "статия", aufgenommen: "записан", verarbeiteten: "обработиха", machten: "направиха", jodie: "Джоди (име)", foster: "Фостър", premiere: "премиера", regisseur: "режисьор", dreh: "завърти", uefa: "УЕФА", spielten: "играха", klubs: "клубове", schalke: "Шалке (отбор)", verloren: "загубен", ausgeschieden: "отпаднал", heftiges: "силно, бурно", protestierten: "протестираха", bestanden: "издържал" });
+addEx({
+  "Betrieb": [["Im Betrieb gibt es eine Weihnachtsfeier.", "Във фирмата има коледно парти."], ["Er arbeitet in einem großen Betrieb.", "Той работи в голямо предприятие."]],
+  "gemeinsam": [["Die Kollegen singen gemeinsam Lieder.", "Колегите пеят заедно песни."], ["Wir essen gemeinsam.", "Ядем заедно."]],
+  "reichlich": [["Es gibt reichlich Essen.", "Има обилно ядене."], ["Sie trinken reichlich Alkohol.", "Пият обилно алкохол."]],
+  "Jahresabschlussfeier": [["Die Jahresabschlussfeier ist im Dezember.", "Празненството за края на годината е през декември."], ["Die Jahresabschlussfeier ist sehr beliebt.", "Празненството в края на годината е много обичано."]],
+  "Vorsicht": [["Vorsicht, der Kaffee ist heiß!", "Внимание, кафето е горещо!"], ["Doch Vorsicht bei Alkohol!", "Но внимание с алкохола!"]],
+  "Gefahr": [["Alkohol ist eine Gefahr.", "Алкохолът е опасност."], ["Es gibt zwei Gefahren.", "Има две опасности."]],
+  "gesprächig": [["Nach zwei Gläsern Wein ist er sehr gesprächig.", "След две чаши вино той е много приказлив."], ["Meine Kollegin ist nicht gesprächig.", "Колежката ми не е приказлива."]],
+  "Gesprächsthema": [["Das Gehalt ist kein gutes Gesprächsthema.", "Заплатата не е добра тема за разговор."], ["Wir haben viele Gesprächsthemen.", "Имаме много теми за разговор."]],
+  "Erhöhung": [["Er möchte eine Gehaltserhöhung.", "Той иска увеличение на заплатата."], ["Die Erhöhung kommt im Januar.", "Увеличението идва през януари."]],
+  "Flirten": [["Heftiges Flirten ist gefährlich.", "Бурното флиртуване е опасно."], ["Das Flirten mit Kollegen hat Folgen.", "Флиртуването с колеги има последици."]],
+  "Folge": [["Das bleibt nicht ohne Folgen.", "Това няма да остане без последици."], ["Die Folgen sind schlimm.", "Последиците са лоши."]],
+  "eng": [["Die Hose ist zu eng.", "Панталонът е твърде тесен."], ["Sie haben einen engen Kontakt.", "Те имат близък контакт."]],
+  "auswählen": [["Wählen Sie bitte ein Getränk aus.", "Изберете напитка, моля."], ["Ich habe das Brot ausgewählt.", "Избрах хляба."]],
+  "Kräuter": [["Ich trinke Tee mit Kräutern.", "Пия чай с билки."], ["Die Kräuter sind frisch.", "Билките са пресни."]],
+  "Korn": [["Vollkornbrot hat viele Körner.", "Пълнозърнестият хляб има много зърна."], ["Das ist ein Korn.", "Това е зърно."]],
+  "Toaster": [["Das Brot ist im Toaster.", "Хлябът е в тостера."], ["Der Toaster ist kaputt.", "Тостерът е развален."]],
+  "Leberwurst": [["Ich esse ein Brot mit Leberwurst.", "Ям хляб с пастет."], ["Leberwurst mag ich nicht.", "Не обичам пастет."]],
+  "Leber": [["Alkohol ist schlecht für die Leber.", "Алкохолът е вреден за черния дроб."], ["Die Leber ist ein Organ.", "Черният дроб е орган."]],
+  "Rühreier": [["Zum Frühstück esse ich Rühreier.", "За закуска ям бъркани яйца."], ["Die Rühreier sind lecker.", "Бърканите яйца са вкусни."]],
+  "Frühstücksbüfett": [["Das Hotel hat ein großes Frühstücksbüfett.", "Хотелът има голяма шведска маса за закуска."], ["Am Frühstücksbüfett gibt es Lachs.", "На шведската маса има сьомга."]],
+  "ursprünglich": [["Ursprünglich wollte ich Arzt werden.", "Първоначално исках да стана лекар."], ["Das Rezept kommt ursprünglich aus Italien.", "Рецептата идва първоначално от Италия."]],
+  "reichhaltig": [["Das Frühstück ist reichhaltig.", "Закуската е богата."], ["Ein reichhaltiges Frühstück ist gesund.", "Богатата закуска е здравословна."]],
+  "Service": [["Der Service im Hotel ist gut.", "Обслужването в хотела е добро."], ["Der Service ist nicht immer freundlich.", "Обслужването не винаги е любезно."]],
+  "freundlich": [["Das Personal ist sehr freundlich.", "Персоналът е много любезен."], ["Sie ist immer freundlich.", "Тя винаги е любезна."]],
+  "unfreundlich": [["Der Kellner war unfreundlich.", "Сервитьорът беше нелюбезен."], ["Warum bist du so unfreundlich?", "Защо си толкова нелюбезен?"]],
+  "Personal": [["Das Personal ist freundlich.", "Персоналът е любезен."], ["Im Hotel arbeitet viel Personal.", "В хотела работи много персонал."]],
+});
+Object.assign(LEX, { mitteilen: "съобщавам", dass: "че", voraus: "предварително (im Voraus)", wahrheit: "истина", entsprechen: "отговарям на", negatives: "негативно", eindruck: "впечатление", gelten: "смятан съм (gelten als)", nachdem: "след като", entschied: "реших (entscheiden)", eingenommen: "приет (einnehmen)", null: "нула", gläsern: "чаши (Dat мн.ч.)", gefährlich: "опасен", kontakt: "контакт", engen: "близък", kaputt: "развален", organ: "орган", rezept: "рецепта", kellner: "сервитьор", lecker: "вкусен", hose: "панталон", schlimm: "лош", heftiges: "бурно" });
+Object.assign(LEX, { weihnachtsfeier: "коледно парти", gehaltserhöhung: "увеличение на заплатата", ausgewählt: "избран", kräutern: "билки (Dat мн.ч.)", reichhaltiges: "богато" });
