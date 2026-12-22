@@ -31,7 +31,7 @@ function qRecall(it) {
 // множествено число (писане)
 function qPlural(it) {
   return { kind: "type", mode: "recall", exk: "t1pl", errCat: "plural", task: "Множествено число", prompt: `<div class="exw">${deHTML(it)} → die ___</div><div class="meta">${esc(it.bg)}</div>`, answer: it.pl, item: it, say: "die " + it.pl,
-    check: (v) => { const r = CK.checkDe(v.replace(/^die\s+/i, ""), it.pl); if (!r.ok) r.cat = "plural"; return r; }, explain: `die <b>${esc(it.pl)}</b> — ${typeof pluralRule === "function" ? pluralRule(it.de, it.pl) : ""}.` };
+    check: (v) => { const r = CK.checkDe(v.replace(/^die\s+/i, ""), it.pl, { strict: true }); if (!r.ok) r.cat = "plural"; return r; }, explain: `die <b>${esc(it.pl)}</b> — ${typeof pluralRule === "function" ? pluralRule(it.de, it.pl) : ""}.` };
 }
 // Тип 2: превод нем. → бг (проверява разбирането)
 function qDeBg(it) {
