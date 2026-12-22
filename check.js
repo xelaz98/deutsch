@@ -113,6 +113,8 @@ const CK = (() => {
     if (sameOrderVariant(G, E)) return { ok: true, level: "variant", msg: "Правилно — и този словоред е верен." };
     const d = diffCat(G, E);
     // една малка правописна грешка в иначе вярно изречение/дума → вярно, с бележка
+    // strict: лист, в който точно тази буква е задачата (Äpfel/Äpfeln, Schlüssel/Schüssel)
+    if (d.cat === "spell" && opts.strict) return { ok: false, level: "wrong", cat: "spell", msg: `Тук всяка буква е важна: <b>${esc0(es)}</b>, не „${esc0(gs)}“.` };
     if (d.cat === "spell") return { ok: true, level: "typo", cat: "spell", msg: d.msg };
     return { ok: false, level: "wrong", ...d };
   }

@@ -160,7 +160,7 @@ function checkWS(reveal) {
     if (reveal && !v) { fb.innerHTML = `<span class="muted">→ ${esc(ans)}</span>${xwhy ? `<div class="muted ws-why">💡 ${xwhy}</div>` : ""}`; return; }
     if (!v) { fb.innerHTML = ""; inp.className = "ws-in"; return; }
     filled++;
-    const r = CK.checkDe(v, ans, { alts: alts || [] });
+    const r = CK.checkDe(v, ans, { alts: alts || [], strict: W.strict });
     inp.className = "ws-in " + (r.ok ? (r.level === "typo" ? "typo" : "right") : "wrong");
     const why = xwhy || wsWhy(ans);
     fb.innerHTML = r.ok ? `<span class="ok">✓</span>${r.level !== "exact" && r.msg ? ` <span class="muted">${r.msg}</span>` : ""}${xwhy ? `<div class="muted ws-why">💡 ${xwhy}</div>` : ""}` : `<span class="bad">✗</span> ${esc(ans)}${r.msg ? `<div class="muted">${r.msg}</div>` : ""}${why ? `<div class="muted">${why}</div>` : ""}`;

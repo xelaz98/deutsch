@@ -696,6 +696,8 @@ const GRAMMAR = [
 <p><i>Sei brav!</i> = Бъди послушен! · <i>Seid leise!</i> = Пазете тишина! · <i>Hab keine Angst!</i> = Не се страхувай!</p>
 <p class="tip">🔑 Глаголът е <b>винаги първи</b>. Разделимата представка отива накрая: <i><b>Bereite</b> das Essen <b>zu</b>! · <b>Bieten</b> Sie Obst <b>an</b>!</i><br>
 💡 <b>bitte</b> прави заповедта учтива: <i>Gib mir <b>bitte</b> das Salz!</i></p>
+<h4>stehen bleiben</h4>
+<p>Променя се <b>bleiben</b>, а <b>stehen</b> стои накрая: <i><b>Bleib</b> stehen! · <b>Bleibt</b> stehen! · <b>Bleiben Sie</b> stehen!</i></p>
 <h4>В рецептата</h4>
 <p><i>Schäl die Äpfel. Schneide sie in kleine Stücke. Misch alles in einer Schüssel. Gib zwei Esslöffel Zucker dazu. Back die Mischung 30 Minuten.</i></p>`
   },

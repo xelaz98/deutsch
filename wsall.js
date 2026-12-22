@@ -140,6 +140,6 @@ LESSONS.forEach((l) => WS.push(...lessonSheets(l.id)));
 WS.forEach((W) => {
   const k = "ws-" + W.id; if (EX_TYPES.some((t) => t.k === k)) return;
   EX_TYPES.push({ k, skill: "Работни листове", ic: "📝", t: `${W.src} · ${W.title}`, d: W.instr, wsid: W.id, gen: () => { const its = W.gen ? W.gen() : W.items; const [p, a, alts] = rnd(its);
-    return { kind: "type", mode: "use", exk: "ws:" + W.id, task: esc(W.instr), prompt: `<div class="exs">${esc(p)}</div>`, answer: a, long: a.split(" ").length > 2, check: (v) => CK.checkDe(v, a, { alts: alts || [] }), say: a.split(" ").length > 2 ? a : undefined, explain: (typeof wsWhy === "function" ? wsWhy(a) : "") || "Сравни своя отговор с правилния." }; } });
+    return { kind: "type", mode: "use", exk: "ws:" + W.id, task: esc(W.instr), prompt: `<div class="exs">${esc(p)}</div>`, answer: a, long: a.split(" ").length > 2, check: (v) => CK.checkDe(v, a, { alts: alts || [], strict: W.strict }), say: a.split(" ").length > 2 ? a : undefined, explain: (typeof wsWhy === "function" ? wsWhy(a) : "") || "Сравни своя отговор с правилния." }; } });
 });
 if (typeof wrapGens === "function") wrapGens();

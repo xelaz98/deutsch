@@ -2345,3 +2345,31 @@ addEx({
 });
 Object.assign(LEX, { mitteilen: "съобщавам", dass: "че", voraus: "предварително (im Voraus)", wahrheit: "истина", entsprechen: "отговарям на", negatives: "негативно", eindruck: "впечатление", gelten: "смятан съм (gelten als)", nachdem: "след като", entschied: "реших (entscheiden)", eingenommen: "приет (einnehmen)", null: "нула", gläsern: "чаши (Dat мн.ч.)", gefährlich: "опасен", kontakt: "контакт", engen: "близък", kaputt: "развален", organ: "орган", rezept: "рецепта", kellner: "сервитьор", lecker: "вкусен", hose: "панталон", schlimm: "лош", heftiges: "бурно" });
 Object.assign(LEX, { weihnachtsfeier: "коледно парти", gehaltserhöhung: "увеличение на заплатата", ausgewählt: "избран", kräutern: "билки (Dat мн.ч.)", reichhaltiges: "богато" });
+// урок 28 — рецепта, Imperativ, хранене, er/ihn
+addEx({
+  "Würfel": [["Schneiden Sie die Äpfel in Würfel.", "Нарежете ябълките на кубчета."], ["Der Käse ist in kleinen Würfeln.", "Сиренето е на малки кубчета."]],
+  "Obststück": [["Vermengen Sie die Obststücke mit dem Zucker.", "Смесете парчетата плод със захарта."], ["Das Obststück ist zu groß.", "Парчето плод е твърде голямо."]],
+  "Hase": [["Der Hase frisst gern Karotten.", "Заекът обича да яде моркови."], ["Im Garten sitzen zwei Hasen.", "В градината седят два заека."]],
+  "Ernährung": [["Eine gesunde Ernährung ist wichtig.", "Здравословното хранене е важно."], ["Obst gehört zu einer guten Ernährung.", "Плодовете са част от доброто хранене."]],
+  "selten": [["Ich esse selten Fleisch.", "Рядко ям месо."], ["Er kocht sehr selten.", "Той готви много рядко."]],
+  "fettig": [["Die Pommes sind zu fettig.", "Картофките са твърде мазни."], ["Ich esse nicht gern fettig.", "Не обичам да ям мазно."]],
+  "Fett": [["Zu viel Fett ist nicht gesund.", "Твърде много мазнина не е здравословно."], ["Die Wurst hat viel Fett.", "Наденицата има много мазнина."]],
+  "Mahlzeit": [["Wir essen drei Mahlzeiten am Tag.", "Храним се три пъти на ден."], ["Das Frühstück ist eine wichtige Mahlzeit.", "Закуската е важно хранене."]],
+  "mittags": [["Mittags esse ich in der Kantine.", "На обяд ям в стола."], ["Was isst du mittags?", "Какво ядеш на обяд?"]],
+  "abends": [["Abends essen viele Deutsche nur Brot.", "Вечер много германци ядат само хляб."], ["Ich koche abends für meine Familie.", "Вечер готвя за семейството си."]],
+  "vegetarisch": [["Haben Sie auch vegetarische Gerichte?", "Имате ли и вегетариански ястия?"], ["Meine Schwester isst vegetarisch.", "Сестра ми се храни вегетариански."]],
+  "Vegetarier": [["Er ist Vegetarier und isst kein Fleisch.", "Той е вегетарианец и не яде месо."], ["Für Vegetarier gibt es eine Gemüsesuppe.", "За вегетарианците има зеленчукова супа."]],
+  "Gericht": [["Mein Lieblingsgericht ist Pizza.", "Любимото ми ястие е пица."], ["In der Kantine gibt es jeden Tag drei Gerichte.", "В стола всеки ден има три ястия."]],
+  "traditionell": [["Schweinebraten ist ein traditionelles Gericht.", "Печеното свинско е традиционно ястие."], ["Wir feiern Weihnachten ganz traditionell.", "Празнуваме Коледа съвсем традиционно."]],
+  "Weinschorle": [["Eine Weinschorle, bitte!", "Един шприц, моля!"], ["Eine Weinschorle besteht aus Wein und Wasser.", "Шприцът се състои от вино и вода."]],
+  "Apfelwein": [["In Frankfurt trinkt man gern Apfelwein.", "Във Франкфурт обичат да пият ябълково вино."], ["Der Apfelwein schmeckt ein bisschen sauer.", "Ябълковото вино е малко кисело на вкус."]],
+  "Erfrischungsgetränk": [["Im Sommer trinke ich gern ein Erfrischungsgetränk.", "През лятото обичам да пия разхладителна напитка."], ["Erfrischungsgetränke haben oft viel Zucker.", "Безалкохолните напитки често имат много захар."]],
+  "erfrischen": [["Das kalte Wasser erfrischt mich.", "Студената вода ме освежава."], ["Der Tee mit Zitrone erfrischt sehr.", "Чаят с лимон много освежава."]],
+  "Spitze": [["Kaffee liegt an der Spitze.", "Кафето е на първо място."], ["Wir stehen auf der Spitze des Berges.", "Стоим на върха на планината."]],
+  "Schweinebraten": [["Ich nehme den Schweinebraten mit Sauerkraut.", "Ще взема печеното свинско с кисело зеле."], ["Der Schweinebraten ist köstlich.", "Печеното свинско е превъзходно."]],
+  "Sauerkraut": [["Das Sauerkraut ist mir zu sauer.", "Киселото зеле ми е твърде кисело."], ["Zum Braten gibt es Sauerkraut.", "Към печеното има кисело зеле."]],
+  "Käseauswahl": [["Als Nachspeise nehme ich die Käseauswahl.", "За десерт ще взема платото със сирена."], ["Die Käseauswahl ist ausgezeichnet.", "Изборът от сирена е отличен."]],
+  "genießbar": [["Die Milch ist alt und nicht mehr genießbar.", "Млякото е старо и вече не става за пиене."], ["Ist der Pilz genießbar?", "Гъбата ядлива ли е?"]],
+  "genug": [["Wir haben nicht genug Gläser.", "Нямаме достатъчно чаши."], ["Danke, das ist genug.", "Благодаря, достатъчно е."]],
+});
+Object.assign(LEX, { gib: "дай", gebt: "дайте", komm: "ела", steh: "стой", bleib: "остани", bleibt: "остава", schneide: "режи", äpfel: "ябълки", frisst: "яде (за животни)", karotten: "моркови", pommes: "пържени картофи", gesunde: "здравословна", vegetarische: "вегетариански", traditionelles: "традиционно", gemüsesuppe: "зеленчукова супа", lieblingsgericht: "любимо ястие", pilz: "гъба", kleinen: "малки", kalte: "студен", nachspeise: "десерт", des: "на (Genitiv)", berges: "планината (Genitiv)", ihn: "него", würfeln: "кубчета (Dat)" });
