@@ -430,8 +430,8 @@ function genWordTraining(it) {
     }
     if (it.pl) {
       const f = FORMS[it.art];
-      qs.push({ kind: "mc", task: "Избери правилната форма (Akkusativ).", prompt: `<div class="exs">Ich brauche ${BLANK} ${esc(it.de)}.</div>`, options: [...new Set([f.indAcc, "ein", "eine", "einen"])], answer: f.indAcc, item: it,
-        say: `Ich brauche ${f.indAcc} ${it.de}.`, full: `Ich brauche ${f.indAcc} ${it.de}.`, keys: true,
+      qs.push({ kind: "mc", task: "Избери правилната форма (Akkusativ).", prompt: `<div class="exs">Ich brauche ${BLANK} ${esc(weakN(it))}.</div>`, options: [...new Set([f.indAcc, "ein", "eine", "einen"])], answer: f.indAcc, item: it,
+        say: `Ich brauche ${f.indAcc} ${weakN(it)}.`, full: `Ich brauche ${f.indAcc} ${weakN(it)}.`, keys: true,
         explain: `brauchen → Akkusativ. ${artTag(it.art)} → <b>${f.indAcc}</b>${it.art === "der" ? " (мъжки род: ein → einen)" : " (не се променя)"}.` });
     }
   }

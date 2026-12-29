@@ -68,6 +68,9 @@ const lessonNouns = (id) => ITEMS.filter((i) => i.lessons.includes(id) && i.type
 const lessonVerbs = (id) => ITEMS.filter((i) => i.lessons.includes(id) && i.type === "verb" && i.forms && !i.de.includes(" "));
 const PERS6 = [["ich", 0], ["du", 1], ["er", 2], ["sie (тя)", 2], ["wir", 3], ["ihr", 4], ["sie (те)", 5], ["Sie", 5]];
 const AKKV = [["Ich brauche", "Трябва ми"], ["Ich habe", "Имам"], ["Ich kaufe", "Купувам"], ["Ich suche", "Търся"], ["Ich sehe", "Виждам"], ["Wir möchten", "Искаме"]];
+// n-Deklination: den Studenten, dem Herrn (Akk/Dat ед.ч.); See, Staat, Professor и Papagei не са
+const NOWEAK = ["See", "Staat", "Papagei"];
+function weakN(it) { return it.art !== "der" || !it.pl || NOWEAK.includes(it.de) || /or$/.test(it.de) ? it.de : it.de === "Herr" ? "Herrn" : it.pl === it.de + "n" || it.pl === it.de + "en" ? it.pl : it.de; }
 function lessonSheets(id) {
   const out = [], L = LESSONS.find((l) => l.id === id), nm = id === 0 ? "Основи" : "урок " + id;
   if (lessonNouns(id).length >= 5) {
@@ -76,9 +79,9 @@ function lessonSheets(id) {
     const pl = lessonNouns(id).filter((i) => i.pl && i.pl !== i.de);
     if (pl.length >= 5) out.push({ id: "pl" + id, src: "∞", lesson: id, topic: "articles", title: `Множествено число (${nm})`, instr: "Напиши мн.ч. (без члена — той е винаги die).", auto: 1, gen: () => shuffle(pl).slice(0, 10).map((it) => [`${it.art} ${it.de} → die ___`, it.pl]) });
     if (id >= 6) out.push({ id: "akk" + id, src: "∞", lesson: id, topic: "akk", title: `Akkusativ: einen, eine, ein (${nm})`, instr: "Напиши неопределителния член в Akkusativ.", auto: 1,
-      gen: () => shuffle(lessonNouns(id)).slice(0, 10).map((it) => { const [v] = rnd(AKKV); return [`${v} ___ ${it.de}. (${it.art})`, { der: "einen", die: "eine", das: "ein" }[it.art]]; }) });
+      gen: () => shuffle(lessonNouns(id)).slice(0, 10).map((it) => { const [v] = rnd(AKKV); return [`${v} ___ ${weakN(it)}. (${it.art})`, { der: "einen", die: "eine", das: "ein" }[it.art]]; }) });
     if (id >= 13) out.push({ id: "dat" + id, src: "∞", lesson: id, topic: "dativ", title: `Dativ: mit dem, mit der (${nm})`, instr: "Напиши члена в Dativ след mit.", auto: 1,
-      gen: () => shuffle(lessonNouns(id)).slice(0, 10).map((it) => [`mit ___ ${it.de} (${it.art})`, it.art === "die" ? "der" : "dem"]) });
+      gen: () => shuffle(lessonNouns(id)).slice(0, 10).map((it) => [`mit ___ ${weakN(it)} (${it.art})`, it.art === "die" ? "der" : "dem"]) });
   }
   if (lessonVerbs(id).length >= 4) out.push({ id: "konj" + id, src: "∞", lesson: id, topic: "verbs", title: `Спрежение на глаголите (${nm})`, instr: "Напиши глагола в правилната форма (Präsens).", auto: 1,
     gen: () => shuffle(lessonVerbs(id)).slice(0, 10).map((it) => { const [p, i] = rnd(PERS6), f = it.forms[i], [v, pre] = f.split(" "); return [`${p} ___ (${it.de})`, f, pre ? [v] : []]; }) });
