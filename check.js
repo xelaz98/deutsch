@@ -28,10 +28,15 @@ const CK = (() => {
     return T.findIndex((w) => HABEN.includes(low(w)) || SEIN.includes(low(w)) || HS_PAST.includes(low(w)));
   }
   // друг допустим словоред: една група е изнесена пред глагола, останалото е в същия ред
-  function sameOrderVariant(G, E) {
+  // подчинено изречение: редът в него е твърд (глаголът в края); мести се само в главното
+  const SUBJU = ["weil", "dass", "wenn", "falls", "ob", "obwohl", "damit"];
+  function sameOrderVariant(G, E, head) {
     const g = G.map(low), e = E.map(low);
+    const ci = e.findIndex((w, k) => SUBJU.includes(w) || (w === "da" && k === 0));
+    if (ci === 0) return false;
+    if (ci > 0) return g.slice(ci).join(" ") === e.slice(ci).join(" ") && sameOrderVariant(G.slice(0, ci), E.slice(0, ci), true);
     if (g.length !== e.length || [...g].sort().join() !== [...e].sort().join()) return false;
-    if (g[g.length - 1] !== e[e.length - 1]) return false; // краят (Partizip/инфинитив/представка) не мърда
+    if (!head && g[g.length - 1] !== e[e.length - 1]) return false; // краят (Partizip/инфинитив/представка) не мърда
     const vi = finiteIdx(E); if (vi < 1) return false;
     const v = e[vi], gi = g.indexOf(v); if (gi < 1) return false;
     const pre = g.slice(0, gi), at = e.findIndex((_, k) => k !== vi && e.slice(k, k + pre.length).join(" ") === pre.join(" "));

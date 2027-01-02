@@ -34,6 +34,7 @@ const LESSONS = [
   { id: 27, date: "20.12.2026", title: "Коледното парти · предлози и падежи · Закуска (Kapitel 9) · altes Brot" },
   { id: 28, date: "22.12.2026", title: "Рецепта и Imperativ · какво ядат германците · er/ihn, sie, es за ястията" },
   { id: 29, date: "29.12.2026", title: "A2 започва: weil / da / denn · Genitiv (wessen?) · n-Deklination · dass-Sätze" },
+  { id: 30, date: "02.01.2027", title: "Steigerung: dick – dicker – am dicksten · sich-Verben · wenn / falls" },
 ];
 // Домашни: due = ДД.ММ.ГГГГ; черновата и „готово“ се пазят в localStorage (dl:hw:<id>)
 const HOMEWORK = [
@@ -3575,6 +3576,96 @@ W("phrase", "Es ist schade, dass …", "Жалко, че …", "");
 W("phrase", "Es ist notwendig, dass …", "Необходимо е да …", "");
 W("phrase", "Es freut mich, dass …", "Радвам се, че …", "= Ich freue mich, dass …");
 W("phrase", "Es kann sein, dass …", "Може би … / Възможно е да …", "");
+
+L(30); T("Steigerung: по- и най-");
+W("phrase", "Die Alpen sind am schönsten.", "Алпите са най-красиви.", "след глагола → am … -sten");
+W("phrase", "Das schönste Gebirge ist das Pirin-Gebirge.", "Най-красивата планина е Пирин.", "пред съществително → der/die/das …-ste (в бележките липсва das)");
+N("pl", "Alpen", null, "Алпите", "само мн.ч.: in den Alpen");
+N("das", "Gebirge", "Gebirge", "планина (планински масив)", "die Berge = планините");
+W("phrase", "Mein Wörterbuch ist dicker als deins.", "Моят речник е по-дебел от твоя.", "(в бележките „als dein“) без съществително: deiner (der) · deine (die) · deins (das)");
+W("phrase", "Mein Buch ist ebenso interessant wie deins.", "Моята книга е също толкова интересна, колкото твоята.", "ebenso … wie = genauso … wie = so … wie");
+W("adv", "ebenso", "също толкова", "ebenso … wie = толкова …, колкото");
+W("adj", "interessant", "интересен", "am interessantesten");
+W("adj", "gefährlich", "опасен", "die Gefahr = опасност");
+W("adj", "nett", "мил, любезен", "");
+W("adj", "schlau", "хитър, умен", "");
+W("adj", "lang", "дълъг", "обратното: kurz");
+W("adj", "kurz", "къс, кратък", "обратното: lang");
+W("adj", "nah", "близък, близо", "обратното: weit");
+W("adj", "stark", "силен", "обратното: schwach · starker Kaffee");
+W("adj", "groß", "голям; висок (за хора)", "обратното: klein");
+W("adj", "dumm", "глупав", "обратното: klug");
+W("adj", "klug", "умен", "обратното: dumm");
+W("adv", "häufig", "често", "= oft");
+W("adv", "bald", "скоро", "Bis bald! = До скоро!");
+W("adv", "eher", "по-скоро, по-рано", "сравнителна степен на bald");
+W("phrase", "dick – dicker – am dicksten", "дебел: по-…, най-…", "");
+W("phrase", "schnell – schneller – am schnellsten", "бърз: по-…, най-…", "");
+W("phrase", "gefährlich – gefährlicher – am gefährlichsten", "опасен: по-…, най-…", "(в бележките „gefährligsten“)");
+W("phrase", "schwer – schwerer – am schwersten", "тежък: по-…, най-…", "");
+W("phrase", "hell – heller – am hellsten", "светъл: по-…, най-…", "");
+W("phrase", "billig – billiger – am billigsten", "евтин: по-…, най-…", "");
+W("phrase", "schwierig – schwieriger – am schwierigsten", "труден: по-…, най-…", "");
+W("phrase", "nett – netter – am nettesten", "мил: по-…, най-…", "-t → -esten");
+W("phrase", "schlau – schlauer – am schlauesten", "хитър: по-…, най-…", "може и am schlausten");
+W("phrase", "modern – moderner – am modernsten", "модерен: по-…, най-…", "(в бележките „moderrner“)");
+W("phrase", "reich – reicher – am reichsten", "богат: по-…, най-…", "");
+W("phrase", "alt – älter – am ältesten", "стар: по-…, най-…", "");
+W("phrase", "arm – ärmer – am ärmsten", "беден: по-…, най-…", "");
+W("phrase", "hart – härter – am härtesten", "твърд: по-…, най-…", "-t → -esten");
+W("phrase", "krank – kränker – am kränksten", "болен: по-…, най-…", "с умлаут (в бележките „ranker – kranksten“)");
+W("phrase", "lang – länger – am längsten", "дълъг: по-…, най-…", "");
+W("phrase", "nah – näher – am nächsten", "близък: по-…, най-…", "Achtung: näch-");
+W("phrase", "scharf – schärfer – am schärfsten", "лют; остър: по-…, най-…", "");
+W("phrase", "stark – stärker – am stärksten", "силен: по-…, най-…", "");
+W("phrase", "warm – wärmer – am wärmsten", "топъл: по-…, най-…", "");
+W("phrase", "groß – größer – am größten", "голям: по-…, най-…", "само -ten: am größten");
+W("phrase", "hoch – höher – am höchsten", "висок: по-…, най-…", "губи c: höher, но am höchsten");
+W("phrase", "dumm – dümmer – am dümmsten", "глупав: по-…, най-…", "");
+W("phrase", "klug – klüger – am klügsten", "умен: по-…, най-…", "");
+W("phrase", "kurz – kürzer – am kürzesten", "къс: по-…, най-…", "-z → -esten");
+W("phrase", "gern – lieber – am liebsten", "с удоволствие: по-…, най-…", "неправилно");
+W("phrase", "oft – häufiger – am häufigsten", "често: по-…, най-…", "häufiger идва от häufig; има и öfter – am öftesten");
+W("phrase", "bald – eher – am ehesten", "скоро: по-…, най-…", "неправилно");
+W("phrase", "viel – mehr – am meisten", "много: по-…, най-…", "неправилно");
+T("sich: възвратни глаголи");
+V("sich waschen", "мия се", ["wasche mich", "wäschst dich", "wäscht sich", "waschen uns", "wascht euch", "waschen sich"], "a → ä: du wäschst · Ich wasche mir das Gesicht.");
+V("sich bestellen", "поръчвам си", ["bestelle mir", "bestellst dir", "bestellt sich", "bestellen uns", "bestellt euch", "bestellen sich"], "Dativ: mir, dir! + какво? (Akk)");
+W("phrase", "Ich bestelle mir eine Suppe.", "Поръчвам си супа.", "");
+W("phrase", "Du bestellst dir ein Steak.", "Поръчваш си стек.", "");
+W("phrase", "Er bestellt sich einen Apfelkuchen.", "Той си поръчва ябълков сладкиш.", "(в бележките „Arfelkuchen“)");
+V("sich beeilen", "бързам", ["beeile mich", "beeilst dich", "beeilt sich", "beeilen uns", "beeilt euch", "beeilen sich"], "винаги със sich · Beeil dich! = Побързай!");
+V("sich entscheiden", "решавам (избирам)", ["entscheide mich", "entscheidest dich", "entscheidet sich", "entscheiden uns", "entscheidet euch", "entscheiden sich"], "für + Akk · hat sich entschieden");
+V("sich freuen", "радвам се", ["freue mich", "freust dich", "freut sich", "freuen uns", "freut euch", "freuen sich"], "über (вече е факт) / auf (предстои) + Akk");
+V("sich treffen", "срещам се, срещаме се", ["treffe mich", "triffst dich", "trifft sich", "treffen uns", "trefft euch", "treffen sich"], "mit + Dativ: Ich treffe mich mit Lisa.");
+V("sich ärgern", "ядосвам се", ["ärgere mich", "ärgerst dich", "ärgert sich", "ärgern uns", "ärgert euch", "ärgern sich"], "über + Akk");
+V("sich schämen", "срамувам се", ["schäme mich", "schämst dich", "schämt sich", "schämen uns", "schämt euch", "schämen sich"], "Schäm dich! = Засрами се!");
+V("sich entschuldigen", "извинявам се", ["entschuldige mich", "entschuldigst dich", "entschuldigt sich", "entschuldigen uns", "entschuldigt euch", "entschuldigen sich"], "bei + Dativ, für + Akk");
+V("sich wundern", "чудя се, учудвам се", ["wundere mich", "wunderst dich", "wundert sich", "wundern uns", "wundert euch", "wundern sich"], "über + Akk");
+V("sich melden", "обаждам се, вдигам ръка", ["melde mich", "meldest dich", "meldet sich", "melden uns", "meldet euch", "melden sich"], "Ich melde mich morgen. = Ще се обадя утре.");
+V("sich setzen", "сядам", ["setze mich", "setzt dich", "setzt sich", "setzen uns", "setzt euch", "setzen sich"], "");
+V("sich vorstellen", "представям се", ["stelle mich vor", "stellst dich vor", "stellt sich vor", "stellen uns vor", "stellt euch vor", "stellen sich vor"], "с Dativ е друго: Ich stelle mir das vor. = Представям си го.");
+V("sich erinnern", "спомням си", ["erinnere mich", "erinnerst dich", "erinnert sich", "erinnern uns", "erinnert euch", "erinnern sich"], "an + Akk");
+W("phrase", "sich erinnern an + Akk", "спомням си за", "Ich erinnere mich an die Adresse.");
+V("sich ausruhen", "почивам си", ["ruhe mich aus", "ruhst dich aus", "ruht sich aus", "ruhen uns aus", "ruht euch aus", "ruhen sich aus"], "hat sich ausgeruht");
+V("färben", "боядисвам", ["färbe", "färbst", "färbt", "färben", "färbt", "färben"], "die Farbe → färben");
+W("phrase", "sich die Haare färben", "боядисвам си косата", "Ich färbe mir die Haare. (Dativ!)");
+T("wenn, falls: ако");
+W("word", "wenn", "ако; когато", "глаголът отива в края: Wenn du Zeit hast, …");
+W("word", "falls", "ако, в случай че", "= wenn (само за условие)");
+W("adv", "andernfalls", "в противен случай", "= sonst");
+W("adv", "sonst", "иначе", "Beeil dich, sonst kommen wir zu spät.");
+W("adv", "wahrscheinlich", "вероятно", "Wahrscheinlich schaffe ich die Prüfung.");
+V("lügen", "лъжа", ["lüge", "lügst", "lügt", "lügen", "lügt", "lügen"], "log – hat gelogen");
+V("vertrauen", "доверявам се, имам доверие", ["vertraue", "vertraust", "vertraut", "vertrauen", "vertraut", "vertrauen"], "+ Dativ: Ich vertraue dir.");
+V("erledigen", "свършвам (работа), уреждам", ["erledige", "erledigst", "erledigt", "erledigen", "erledigt", "erledigen"], "hat erledigt (без ge-)");
+W("phrase", "sauer sein", "ядосан съм, сърдит съм", "auf + Akk: Ich bin sauer auf dich. · sauer = и „кисел“");
+V("schaffen", "успявам, справям се", ["schaffe", "schaffst", "schafft", "schaffen", "schafft", "schaffen"], "die Prüfung schaffen = вземам изпита");
+V("sparen", "пестя, спестявам", ["spare", "sparst", "spart", "sparen", "spart", "sparen"], "hat gespart");
+V("verreisen", "заминавам на път", ["verreise", "verreist", "verreist", "verreisen", "verreist", "verreisen"], "ist verreist");
+N("der", "Sonnenbrand", "Sonnenbrände", "слънчево изгаряне", "die Sonne + der Brand");
+W("adv", "rechtzeitig", "навреме", "");
+W("phrase", "Wenn du Zeit hast, können wir uns treffen.", "Ако имаш време, можем да се срещнем.", "глагол , глагол");
 
 ITEMS.forEach((it) => {
   it.id = (it.art ? it.art + " " : "") + it.de + "#" + it.type + (it.lesson === 0 ? "@0" : "");
